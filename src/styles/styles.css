@@ -238,10 +238,14 @@ svg * {
 }
 html {
   overflow-x: hidden;
+  overscroll-behavior-y: none;
+  background-color: #181A1E;
 }
 
 body {
   width: 100vw;
+  overscroll-behavior-y: none;
+  background-color: #FFFFFF;
   font-family: "BR Sonoma", sans-serif;
   font-weight: 400;
   font-size: 18px;

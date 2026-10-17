@@ -3,10 +3,17 @@
 
 html {
   overflow-x: hidden;
+  // Отключаем «резиновую» прокрутку за края страницы (трекпад, Safari, iOS)
+  overscroll-behavior-y: none;
+  // Запасной вариант для старых браузеров без overscroll-behavior:
+  // подложка в цвет тёмного верха страниц и футера вместо белой полосы
+  background-color: variables.$color-dark;
 }
 
 body {
   width: 100vw;
+  overscroll-behavior-y: none;
+  background-color: variables.$color-white;
   font-family: variables.$font-family-base;
   font-weight: 400;
   font-size: 18px;

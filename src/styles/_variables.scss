@@ -8,6 +8,8 @@ $color-black-25: color.change($color-black, $alpha: 25%);
 $color-black-10: color.change($color-black, $alpha: 10%);
 $color-black-5: color.change($color-black, $alpha: 5%);
 
+$color-dark: #181A1E;
+
 $color-white: #FFFFFF;
 $color-white-70: color.adjust($color-white, $lightness: -20%);
 $color-white-50: color.adjust($color-white, $lightness: -50%);
