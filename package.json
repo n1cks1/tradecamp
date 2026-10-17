@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently \"vite\" \"sass --watch src/styles/styles.scss src/styles/styles.css\"",
+    "dev:tunnel": "concurrently -n dev,tuna \"npm run dev\" \"tuna http 5173\"",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:tunnel": "concurrently -n preview,tuna \"vite preview\" \"tuna http 4173\""
   },
   "devDependencies": {
     "concurrently": "^10.0.5",
