@@ -11,7 +11,7 @@
   @include mixins.fluid-vw(row-gap, 56);
 
   &__layout {
-    background: url("/src/images/background.gif") no-repeat center / cover;
+    background: url("/src/images/background.webp") no-repeat center / cover;
   }
 
   // ---------- Title + form ----------

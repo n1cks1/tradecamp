@@ -11,7 +11,7 @@ html {
 }
 
 body {
-  width: 100vw;
+  width: 100%;
   overscroll-behavior-y: none;
   background-color: variables.$color-white;
   font-family: variables.$font-family-base;
@@ -25,7 +25,9 @@ a {
 }
 
 h1 {
+  font-family: "NeueAugenblick", sans-serif;
   @include mixins.fluid-vw(font-size, 72);
+  font-weight: 700;
 }
 
 h2 {
@@ -104,6 +106,11 @@ input {
     box-shadow: none;
     outline: none
   }
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(241, 176, 166, 0.95);
+  outline-offset: 4px;
 }
 
 

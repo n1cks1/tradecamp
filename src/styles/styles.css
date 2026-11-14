@@ -243,7 +243,7 @@ html {
 }
 
 body {
-  width: 100vw;
+  width: 100%;
   overscroll-behavior-y: none;
   background-color: #FFFFFF;
   font-family: "BR Sonoma", sans-serif;
@@ -257,7 +257,9 @@ a {
 }
 
 h1 {
+  font-family: "NeueAugenblick", sans-serif;
   font-size: 5vw;
+  font-weight: 700;
 }
 
 h2 {
@@ -334,6 +336,11 @@ input {
 input:focus {
   box-shadow: none;
   outline: none;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(241, 176, 166, 0.95);
+  outline-offset: 4px;
 }
 
 .button {
@@ -477,7 +484,7 @@ input:focus {
   row-gap: 3.8888888889vw;
 }
 .hero__layout {
-  background: url("/src/images/background.gif") no-repeat center/cover;
+  background: url("/src/images/background.webp") no-repeat center/cover;
 }
 .hero__body {
   display: flex;

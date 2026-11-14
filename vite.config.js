@@ -1,9 +1,18 @@
 import { defineConfig } from 'vite'
+import { resolve } from 'node:path'
 
 // Домены туннелей tuna (например, xxxx.a.2na.am или xxxx.ru.tuna.am)
 const tunaHosts = ['.2na.am', '.tuna.am']
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        about: resolve(__dirname, 'about.html'),
+      },
+    },
+  },
   server: {
     // IPv4-адрес: tuna подключается к 127.0.0.1, а "localhost" на macOS может быть только ::1
     host: '127.0.0.1',
