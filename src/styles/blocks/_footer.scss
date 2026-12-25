@@ -3,7 +3,6 @@
 @use '../mixins';
 
 $footer-bg: #181A1E;
-$footer-line: #4D4D4D;
 $footer-dropdown-bg: variables.$color-black;
 $footer-text: #F3F3F3;
 $footer-text-muted: color.change(variables.$color-white, $alpha: 50%);
@@ -45,7 +44,7 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: variables.$font-family-base;
 
   // разделитель: скруглённый верх наезжает на фон предыдущей секции
-  @include mixins.fluid-vw(margin-top, -55);
+  @include mixins.fluid-vw(margin-top, -48);
   @include mixins.fluid-vw(border-top-left-radius, 55);
   @include mixins.fluid-vw(border-top-right-radius, 55);
   padding:
@@ -144,7 +143,7 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
     @include mixins.fluid-vw(width, 770);
     font-weight: 600;
     @include mixins.fluid-vw(font-size, 38);
-    @include mixins.fluid-vw(line-height, 46);
+    @include mixins.fluid-vw(line-height, 49);
     color: #17191C;
   }
 
@@ -188,26 +187,11 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
     color: variables.$color-white;
   }
 
-  &__divider {
-    height: 1px;
-    background-color: $footer-line;
-    @include mixins.fluid-vw(margin-top, 87);
-    @include mixins.fluid-vw(margin-left, -46);
-    @include mixins.fluid-vw(margin-right, -46);
-
-    &--full {
-      @include mixins.fluid-vw(margin-top, 42);
-      @include mixins.fluid-vw(margin-left, -50);
-      @include mixins.fluid-vw(margin-right, -50);
-    }
-  }
-
-  // ---------- company ----------
   &__company {
     display: flex;
     flex-direction: column;
     @include mixins.fluid-vw(gap, 20);
-    @include mixins.fluid-vw(margin-top, 63);
+    @include mixins.fluid-vw(margin-top, 150);
     @include mixins.fluid-vw(width, 352);
   }
 
@@ -219,7 +203,7 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   &__logo {
     display: block;
     @include mixins.fluid-vw(width, 207);
-    height: auto;
+    @include mixins.fluid-vw(height, 30);
   }
 
   &__address {
@@ -269,6 +253,7 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &__link {
+    display: block;
     @include mixins.fluid-vw(font-size, 14);
     @include mixins.fluid-vw(line-height, 24);
     color: $footer-text-muted;
@@ -285,49 +270,15 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    @include mixins.fluid-vw(margin-top, 232);
-  }
-
-  &__social {
-    display: flex;
-    align-items: center;
-    @include mixins.fluid-vw(gap, 42);
-  }
-
-  &__social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    @include mixins.fluid-vw(width, 25);
-    @include mixins.fluid-vw(height, 25);
-    transition: opacity 0.2s ease;
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    &--whatsapp img {
-      @include mixins.fluid-vw(width, 23);
-      @include mixins.fluid-vw(height, 23);
-    }
-
-    &--x img {
-      @include mixins.fluid-vw(width, 20);
-      @include mixins.fluid-vw(height, 20);
-    }
-
-    &:hover {
-      opacity: 0.7;
-    }
+    @include mixins.fluid-vw(margin-top, 264);
   }
 
   &__api {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     @include mixins.fluid-vw(gap, 15);
-    @include mixins.fluid-vw(margin-top, 25);
+    @include mixins.fluid-vw(margin-top, 17);
     @include mixins.fluid-vw(font-size, 16);
     @include mixins.fluid-vw(line-height, 26);
     color: variables.$color-white;
@@ -356,7 +307,7 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   // ---------- legal ----------
   &__legal {
-    @include mixins.fluid-vw(margin-top, 30);
+    @include mixins.fluid-vw(margin-top, 72);
     @include mixins.fluid-vw(font-size, 14);
     @include mixins.fluid-vw(line-height, 24);
     color: $footer-legal;
@@ -383,13 +334,8 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   // ---------- language select ----------
   &__lang {
     position: relative;
-    @include mixins.fluid-vw(width, 240);
 
     &.is-open {
-      .footer__lang-toggle {
-        background-color: $footer-dropdown-bg;
-      }
-
       .footer__lang-arrow {
         transform: rotate(180deg);
       }
@@ -397,6 +343,7 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
       .footer__lang-list {
         opacity: 1;
         visibility: visible;
+        transition-delay: 0s;
         transform: translateY(0);
       }
     }
@@ -405,17 +352,13 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   &__lang-toggle {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    @include mixins.fluid-vw(height, 50);
-    padding: mixins.fluid-value-vw(10) mixins.fluid-value-vw(15);
+    @include mixins.fluid-vw(gap, 15);
+    padding: 0;
     border: none;
-    @include mixins.fluid-vw(border-bottom-left-radius, 13);
-    @include mixins.fluid-vw(border-bottom-right-radius, 13);
+    border-radius: 3px;
     background-color: transparent;
     font: inherit;
     cursor: pointer;
-    outline: none;
     transition: background-color 0.2s ease;
 
     &:hover,
@@ -427,12 +370,14 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   &__lang-current {
     display: flex;
     align-items: center;
-    @include mixins.fluid-vw(gap, 20);
+    @include mixins.fluid-vw(gap, 15);
   }
 
   &__lang-flag {
     display: block;
     flex-shrink: 0;
+    object-fit: cover;
+    @include mixins.fluid-vw(border-radius, 3);
     @include mixins.fluid-vw(width, 25);
     @include mixins.fluid-vw(height, 25);
   }
@@ -446,8 +391,9 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   &__lang-arrow {
     display: block;
-    @include mixins.fluid-vw(width, 25);
-    @include mixins.fluid-vw(height, 25);
+    filter: brightness(2);
+    @include mixins.fluid-vw(width, 12);
+    @include mixins.fluid-vw(height, 12);
     transition: transform 0.2s ease;
   }
 
@@ -455,33 +401,36 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   &__lang-list {
     position: absolute;
     left: 0;
-    bottom: 100%;
+    bottom: calc(100% + 8px);
     z-index: 2;
-    width: 100%;
+    width: max-content;
+    @include mixins.fluid-vw(min-width, 210);
     margin: 0;
     padding: mixins.fluid-value-vw(5) 0;
     list-style: none;
-    @include mixins.fluid-vw(border-top-left-radius, 13);
-    @include mixins.fluid-vw(border-top-right-radius, 13);
+    @include mixins.fluid-vw(border-radius, 12);
     background-color: $footer-dropdown-bg;
     opacity: 0;
     visibility: hidden;
     transform: translateY(mixins.fluid-value-vw(10));
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
   }
 
   &__lang-option {
     display: flex;
     align-items: center;
-    @include mixins.fluid-vw(gap, 20);
+    @include mixins.fluid-vw(gap, 15);
     padding: mixins.fluid-value-vw(10) mixins.fluid-value-vw(15);
     cursor: pointer;
-    outline: none;
     transition: background-color 0.2s ease;
 
+    &:focus-visible {
+      outline: 2px solid variables.$color-orange-lighter;
+      outline-offset: -2px;
+    }
+
     &:hover,
-    &:focus-visible,
-    &.is-selected {
+    &[aria-selected='true'] {
       background-color: color.change(variables.$color-white, $alpha: 5%);
     }
   }

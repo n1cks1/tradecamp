@@ -1,263 +1,252 @@
+@use 'sass:math';
 @use '../variables';
 @use '../mixins';
 
+.content {
+  background: #FCFCFC;
+}
+
 .ecosystem {
-  @include mixins.fluid-vw(border-top-left-radius, 40);
-  @include mixins.fluid-vw(border-top-right-radius, 40);
-  @include mixins.fluid-vw(border-bottom-left-radius, 40);
-  @include mixins.fluid-vw(border-bottom-right-radius, 40);
+  display: flow-root;
+  overflow-x: clip;
   position: relative;
-  overflow: hidden;
   z-index: 2;
-  background-color: #1D222A;
 
-  &__background {
+  &__hero {
+    position: relative;
+    isolation: isolate;
+    @include mixins.fluid-vw(height, 851);
+    // Скруглённая граница наезжает на карусель без сдвига следующих секций.
+    clip-path: inset(calc(-1 * var(--overlap, 0px)) 0 0 round #{mixins.fluid-value-vw(40)} #{mixins.fluid-value-vw(40)} 0 0);
+    background: #FCFCFC;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--overlap, 0px)) 0 auto;
+      z-index: -2;
+      @include mixins.fluid-vw(height, 329);
+      background: linear-gradient(180deg, rgba(153, 153, 153, 0.2), transparent), #FCFCFC;
+    }
+  }
+
+  &__coins {
     position: absolute;
-    inset: 0;
-    z-index: 0;
-
-    background-image: url('/src/images/ecosystem_lines.svg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-
+    z-index: -1;
+    max-width: none;
+    @include mixins.fluid-vw(top, -371.91);
+    @include mixins.fluid-vw(left, 1071.15);
+    @include mixins.fluid-vw(width, 889.84);
+    transform: rotate(22.9deg);
+    transform-origin: top left;
     pointer-events: none;
   }
 
-  &__body {
-    position: relative; // поверх фона с линиями
-    z-index: 1;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    @include mixins.fluid-vh(gap, 120);
-    @include mixins.fluid-vh(margin-block, 120);
-  }
-
-  // ---------- лид: заголовок + текст с логотипом ----------
-
   &__lead {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    @include mixins.fluid-vh(gap, 38);
-    @include mixins.fluid-vw(padding-inline, 10);
-    text-align: center;
+    @include mixins.fluid-vw(padding-top, 272);
+    @include mixins.fluid-vw(margin-left, 114);
+    @include mixins.fluid-vw(width, 700);
 
     &-title {
-      color: #FCFCFC;
-    }
+      @include mixins.fluid-vw(font-size, 48);
+      @include mixins.fluid-vw(line-height, 54);
+      letter-spacing: -0.01em;
 
-    &-text {
-      @include mixins.fluid-vw(font-size, 26);
-      @include mixins.fluid-vw(line-height, 44);
-      color: #FCFCFC;
-      margin: 0;
-    }
-  }
-
-  &__logo {
-    display: inline-block;
-    @include mixins.fluid-vw(height, 28);
-    width: auto;
-    vertical-align: -0.2em; // выравниваем по базовой линии текста
-    @include mixins.fluid-vw(margin-right, 6);
-  }
-
-  // ---------- большой текст + фичи ----------
-
-  &__intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    @include mixins.fluid-vh(gap, 60);
-    @include mixins.fluid-vh(padding-block, 110);
-  }
-
-  &__title {
-    @include mixins.fluid-vw(max-width, 1100);
-    font-family: "NeueAugenblick", sans-serif;
-    font-weight: 700;
-    @include mixins.fluid-vw(font-size, 48);
-    @include mixins.fluid-vw(line-height, 54);
-    color: #FCFCFC;
-    text-align: center;
-
-    // последнее предложение — градиентом
-    &-accent {
-      background: variables.$orange-gradient-1;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-  }
-
-  &__features {
-    display: flex;
-    justify-content: center;
-    @include mixins.fluid-vw(gap, 51);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__feature {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    @include mixins.fluid-vw(gap, 16);
-    @include mixins.fluid-vw(width, 256);
-    @include mixins.fluid-vh(height, 70);
-    @include mixins.fluid-vw(padding-inline, 8);
-    @include mixins.fluid-vh(padding-block, 10);
-    background: #FCFCFC;
-    @include mixins.fluid-vw(border-radius, variables.$border-radius);
-
-    &-icon {
-      flex-shrink: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      @include mixins.fluid-vh(width, 50);
-      @include mixins.fluid-vh(height, 50);
-      @include mixins.fluid-vw(border-radius, variables.$border-radius);
-
-      img {
+      span {
         display: block;
-        @include mixins.fluid-vh(width, 24);
-        @include mixins.fluid-vh(height, 24);
-        object-fit: contain;
+        @include mixins.fluid-vw(font-size, 59);
+        line-height: 1;
       }
-
-      &--green  { background: variables.$color-green; }
-      &--yellow { background: #F9F586; }
-      &--orange { background: variables.$color-orange; }
     }
 
     &-text {
-      @include mixins.fluid-vw(font-size, 16);
-      @include mixins.fluid-vw(line-height, 22);
-      font-weight: 600;
-      color: rgba(0, 0, 0, 0.8);
+      @include mixins.fluid-vw(margin-top, 31);
+      @include mixins.fluid-vw(line-height, 40);
+      color: variables.$color-black-70;
+      letter-spacing: -0.006em;
     }
   }
 
-  // ---------- интеграции (бегущая лента) ----------
+  &__cta {
+    @include mixins.fluid-vw(margin-top, 35);
+    @include mixins.fluid-vw(width, 370);
+    @include mixins.fluid-vw(height, 48);
+    font-family: 'NeueAugenblick', sans-serif;
+    font-weight: 700;
+    background: variables.$landing-gradient-soft;
+  }
 
   &__integrations {
+    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    width: 100%;
-    @include mixins.fluid-vh(gap, 54);
+    @include mixins.fluid-vw(margin-top, -113);
+    @include mixins.fluid-vw(gap, 40);
+
+    h5 {
+      @include mixins.fluid-vw(line-height, 42);
+    }
   }
 
   &__integration {
-    // карточка
     flex-shrink: 0;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #FFFFFF;
-    @include mixins.fluid-vh(height, 70);
+    background: white;
+    @include mixins.fluid-vw(height, 70);
     @include mixins.fluid-vw(width, 170);
-    @include mixins.fluid-vw(padding-inline, 20);
-    @include mixins.fluid-vh(padding-block, 20);
+    @include mixins.fluid-vw(padding, 20);
     @include mixins.fluid-vw(border-radius, 17);
 
     img {
-      display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
-    // окно ленты
     &-list {
       width: 100%;
       overflow: hidden;
     }
 
-    // движущийся трек
     &-track {
       display: flex;
       width: max-content;
+      @include mixins.fluid-vw(margin-left, -51);
       animation: ecosystem-marquee 40s linear infinite;
     }
 
-    // группа карточек (их две, одинаковые)
     &-group {
       display: flex;
       flex-shrink: 0;
       @include mixins.fluid-vw(column-gap, 24);
-      @include mixins.fluid-vw(padding-right, 24); // = column-gap, иначе на стыке групп будет скачок
+      @include mixins.fluid-vw(padding-right, 24);
     }
   }
 
-  // ---------- упоминания ----------
+  &__intro,
+  &__mentions {
+    @include mixins.fluid-vw(margin-inline, 50);
+    @include mixins.fluid-vw(border-radius, 16);
+    background: white;
+    box-shadow: 0 4px 40px rgba(31, 41, 51, 0.12);
+    text-align: center;
+  }
+
+  &__intro {
+    @include mixins.fluid-vw(margin-top, 41);
+    @include mixins.fluid-vw(padding-top, 59);
+    @include mixins.fluid-vw(padding-inline, 33);
+    @include mixins.fluid-vw(padding-bottom, 105);
+  }
+
+  &__title {
+    @include mixins.fluid-vw(font-size, 48);
+    @include mixins.fluid-vw(line-height, 54);
+    letter-spacing: -0.01em;
+  }
+
+  &__features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    @include mixins.fluid-vw(margin-top, 75);
+    @include mixins.fluid-vw(gap, 34);
+  }
+
+  &__feature {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 293 / 238;
+    @include mixins.fluid-vw(padding-top, 25);
+    @include mixins.fluid-vw(padding-inline, 6);
+    @include mixins.fluid-vw(border-radius, 10);
+    background: #1C1E26;
+    color: #F3F3F3;
+    @include mixins.fluid-vw(font-size, 20);
+    @include mixins.fluid-vw(line-height, 30);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+
+    img {
+      position: absolute;
+      max-width: none;
+      pointer-events: none;
+    }
+  }
+
+  // Координаты даны относительно карточки Figma, включая вылеты за маску.
+  @mixin illustration($x, $y, $width) {
+    left: math.percentage(math.div($x, 293));
+    top: math.percentage(math.div($y, 238));
+    width: math.percentage(math.div($width, 293));
+  }
+
+  &__lock      { @include illustration(-61, 91, 417); }
+  &__checking  { @include illustration(31, 75, 232); }
+  &__receipt   { @include illustration(39, 85, 216); }
+  &__financing { @include illustration(0, 79, 293); }
+  &__yield     { @include illustration(0, 77, 300); }
+  &__interest  { @include illustration(45, 102, 94); }
 
   &__mentions {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    @include mixins.fluid-vh(gap, 75);
-    width: 100%;
-
-    // начальное состояние
-    opacity: 0;
-    transform: translateY(30px);
+    position: relative;
+    z-index: 2;
+    @include mixins.fluid-vw(margin-top, -286);
+    @include mixins.fluid-vw(padding-top, 125);
+    @include mixins.fluid-vw(padding-bottom, 124);
+    background: white url('/src/images/trade/mentions.svg') center / cover no-repeat;
     transition: opacity 0.8s ease, transform 0.8s ease;
 
-    &--visible {
-      opacity: 1;
-      transform: none;
+    &.is-animated:not(&--visible) {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    h2 {
+      @include mixins.fluid-vw(font-size, 35);
+      @include mixins.fluid-vw(line-height, 42);
     }
   }
 
   &__mention {
     &-list {
-      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      @include mixins.fluid-vw(gap, 70);
-      @include mixins.fluid-vh(height, 28);
-      padding: 0;
+      @include mixins.fluid-vw(margin-top, 75);
+      @include mixins.fluid-vw(gap, 69);
     }
 
     img {
-      display: block;
-      @include mixins.fluid-vh(height, 28);
+      @include mixins.fluid-vw(height, 28);
       width: auto;
-      flex-shrink: 0;
+      filter: brightness(0.14);
     }
-  }
 
-  h5 {
-    font-family: "NeueAugenblick", sans-serif;
-    font-weight: 700;
-    @include mixins.fluid-vw(font-size, 35);
-    color: #F0F0F0;
-    margin: 0;
+    &:last-child img {
+      @include mixins.fluid-vw(height, 24);
+    }
   }
 
   @keyframes ecosystem-marquee {
-    from { transform: translateX(-50%); }
-    to   { transform: translateX(0); }
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ecosystem__integration-track {
+    &__integration-list {
+      overflow-x: auto;
+    }
+
+    &__integration-track {
+      margin-left: 0;
       animation: none;
     }
 
-    .ecosystem__mentions {
+    &__integration-group[aria-hidden] {
+      display: none;
+    }
+
+    &__mentions {
       transition: none;
     }
   }

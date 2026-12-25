@@ -25,6 +25,10 @@
     }
   }
 
+  &__menu-toggle {
+    display: none;
+  }
+
   // ---------- Menu ----------
   &__menu {
     margin-inline: auto;

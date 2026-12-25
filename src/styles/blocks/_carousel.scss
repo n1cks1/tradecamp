@@ -1,5 +1,4 @@
 @use '../mixins';
-@use '../variables';
 
 $ecosystem-radius: 40; // = радиусу верхних углов .ecosystem
 
@@ -8,15 +7,15 @@ $ecosystem-radius: 40; // = радиусу верхних углов .ecosystem
   z-index: 1;
   display: flex;
   align-items: center;
-  box-sizing: content-box; // padding снаружи, высота контента остаётся 116
+  box-sizing: content-box;
   width: 100%;
   overflow: hidden;
-  @include mixins.fluid-vh(height, 116);
-  background: variables.$orange-gradient-1;
+  @include mixins.fluid-vw(height, 75);
+  background: linear-gradient(90deg, #F6BEC1, #F1CA83);
 
   // фон продолжается под скруглённые углы .ecosystem
-  @include mixins.fluid-vw(padding-bottom, $ecosystem-radius);
-  @include mixins.fluid-vw(margin-bottom, -$ecosystem-radius);
+  @include mixins.fluid-vw(padding-bottom, $ecosystem-radius + 1);
+  @include mixins.fluid-vw(margin-bottom, -$ecosystem-radius - 1);
 
   &__track {
     display: flex;
@@ -48,8 +47,10 @@ $ecosystem-radius: 40; // = радиусу верхних углов .ecosystem
     white-space: nowrap;
     font-family: 'NeueAugenblick', sans-serif;
     @include mixins.fluid-vw(font-size, 18);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1;
-    color: variables.$color-black;
+    color: #000;
   }
 
   // квадрат: обе стороны в vw, иначе на разных пропорциях экрана он плющится
@@ -58,5 +59,9 @@ $ecosystem-radius: 40; // = радиусу верхних углов .ecosystem
     flex-shrink: 0;
     @include mixins.fluid-vw(width, 8);
     @include mixins.fluid-vw(height, 8);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
   }
 }

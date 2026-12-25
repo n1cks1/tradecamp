@@ -4,22 +4,30 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="stylesheet" href="src/styles/styles.css"/>
-    <title>tradecamp</title>
+    <title>Tradecamp</title>
 </head>
-<body>
+<body class="landing">
 
 <div class="hero__layout">
+    <video class="hero__video" data-motion muted loop playsinline preload="none"
+           poster="/src/images/hero/waves.webp" src="/src/videos/hero.mp4" aria-hidden="true"></video>
 
     <header class="header">
         <div class="header__inner">
-            <a class="header__logo" href="/" aria-label="Tradecamp — на главную">
+            <a class="header__logo" href="/" aria-label="Tradecamp home">
                 <img src="/src/images/tradecamp_logo.svg" alt="Tradecamp" decoding="async">
             </a>
 
-            <nav class="header__menu" aria-label="Основное меню">
+            <button type="button" class="header__menu-toggle" aria-label="Menu"
+                    aria-controls="main-navigation" aria-expanded="false">
+                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                    <path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <nav class="header__menu" id="main-navigation" aria-label="Main navigation">
                 <ul class="header__menu-list">
                     <li class="header__menu-item">
-                        <a href="#" class="header__menu-link">
+                        <a href="#infrastructure" class="header__menu-link">
                             <span class="header__menu-text">
                                 <span>What you get</span>
                                 <span aria-hidden="true">What you get</span>
@@ -28,19 +36,12 @@
                         </a>
                     </li>
                     <li class="header__menu-item">
-                        <a href="#" class="header__menu-link">
+                        <a href="#clients" class="header__menu-link">
                             <span class="header__menu-text">
-                                <span>Our platform</span>
-                                <span aria-hidden="true">Our platform</span>
+                                <span>Industries</span>
+                                <span aria-hidden="true">Industries</span>
                             </span>
-                        </a>
-                    </li>
-                    <li class="header__menu-item">
-                        <a href="#" class="header__menu-link">
-                            <span class="header__menu-text">
-                                <span>Resources</span>
-                                <span aria-hidden="true">Resources</span>
-                            </span>
+                            <img class="header__menu-arrow" src="/src/images/header__arrow-down.svg" alt="" decoding="async">
                         </a>
                     </li>
                     <li class="header__menu-item">
@@ -70,17 +71,16 @@
                     <li class="header__menu-item">
                         <a href="#" class="header__menu-link">
                             <span class="header__menu-text">
-                                <span>Industries</span>
-                                <span aria-hidden="true">Industries</span>
+                                <span>Resources</span>
+                                <span aria-hidden="true">Resources</span>
                             </span>
-                            <img class="header__menu-arrow" src="/src/images/header__arrow-down.svg" alt="" decoding="async">
                         </a>
                     </li>
                 </ul>
             </nav>
 
             <div class="header__buttons">
-                <a href="#" class="button">
+                <a href="#signup-email" class="button">
                     Get started
                 </a>
                 <a href="#" class="button button--transparent">
@@ -101,10 +101,10 @@
 
             <form class="hero__form">
                 <input
-                        type="email"
+                        type="email" id="signup-email"
                         class="hero__input p4"
-                        placeholder="Enter your work email"
-                        aria-label="Your work email"
+                        placeholder="Enter your email"
+                        aria-label="Your email"
                         autocomplete="email"
                         required
                 >
@@ -123,29 +123,23 @@
             </li>
             <li class="hero__feature">
                 <span class="hero__icon">
-                    <img src="/src/images/hero/2.svg" alt="" decoding="async">
+                    <img src="/src/images/hero/4.svg" alt="" decoding="async">
                 </span>
                 <span class="hero__feature-text">Accept payments</span>
             </li>
             <li class="hero__feature">
                 <span class="hero__icon">
-                    <img src="/src/images/hero/3.svg" alt="" decoding="async">
+                    <img src="/src/images/hero/2.svg" alt="" decoding="async">
                 </span>
-                <span class="hero__feature-text">Get the funding you need to grow</span>
+                <span class="hero__feature-text">Get the funding you<br> need to grow</span>
             </li>
             <li class="hero__feature">
                 <span class="hero__icon">
-                    <img src="/src/images/hero/4.svg" alt="" decoding="async">
+                    <img src="/src/images/hero/3.svg" alt="" decoding="async">
                 </span>
-                <span class="hero__feature-text">Offer BNPL for your B2B customers</span>
+                <span class="hero__feature-text">Offer BNPL for your<br> B2B customers</span>
             </li>
         </ul>
-
-        <div class="hero__divider">
-            <span class="hero__divider-line hero__divider-line--left"></span>
-            <p class="hero__divider-text">in single interface</p>
-            <span class="hero__divider-line hero__divider-line--right"></span>
-        </div>
     </section>
 
 </div>
@@ -171,7 +165,7 @@
                     <img class="carousel__separator" src="/src/images/carousel__rectangle.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
                 </li>
                 <li class="carousel__item">
-                    <span class="carousel__text">4.2% yield on idle cash</span>
+                    <span class="carousel__text">4,2% yield on idle cash</span>
                     <img class="carousel__separator" src="/src/images/carousel__rectangle.svg" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
                 </li>
             </ul>
@@ -179,107 +173,84 @@
     </section>
 
 
-    <section class="section ecosystem">
-        <div class="ecosystem__background" aria-hidden="true"></div>
-
-        <div class="ecosystem__body">
-
+    <section class="ecosystem">
+        <div class="ecosystem__hero">
+            <img class="ecosystem__coins" src="/src/images/trade/coins.webp" width="1792" height="2400"
+                 alt="" loading="lazy" decoding="async">
             <div class="ecosystem__lead">
-                <h3 class="ecosystem__lead-title">All in infrastructure for trade.</h3>
-
-                <p class="ecosystem__lead-text">
-                    <img class="ecosystem__logo" src="src/images/tradecamp_logo.svg" alt="Tradecamp" decoding="async">
-                    is a financial OS for B2B trading and e-commerce companies —<br>
-                    providing high-yield accounts, B2B Checkout (you get paid upfront while your B2B customers
-                    pay on flexible terms), factoring and payments.
-                </p>
+                <h2 class="ecosystem__lead-title"><span>Trade is done</span> on Tradecamp</h2>
+                <p class="ecosystem__lead-text p2">Store and move money, get paid faster, and reduce DSO with Tradecamp’s<br>
+                    financial infrastructure for physical B2B and B2C trade.</p>
+                <a class="button ecosystem__cta" href="#signup-email">Get started</a>
             </div>
+        </div>
 
-            <div class="ecosystem__intro">
-                <h2 class="ecosystem__title">
-                    Access to banking, financing and factoring as a trade business is a struggle.
-                    Lots of paperwork. Outdated banking systems. High fees. <span class="ecosystem__title-accent">Tradecamp is built to fix all of that.</span>
-                </h2>
+        <div class="ecosystem__integrations">
+            <h5>We work with sellers on:</h5>
 
-                <ul class="ecosystem__features">
-                    <li class="ecosystem__feature">
-                    <span class="ecosystem__feature-icon ecosystem__feature-icon--green">
-                        <img src="src/images/fast_onboarding_icon.svg" alt="" loading="lazy" decoding="async">
-                    </span>
-                        <span class="ecosystem__feature-text">Fast onboarding</span>
-                    </li>
-                    <li class="ecosystem__feature">
-                    <span class="ecosystem__feature-icon ecosystem__feature-icon--yellow">
-                        <img src="src/images/low_fees_icon.svg" alt="" loading="lazy" decoding="async">
-                    </span>
-                        <span class="ecosystem__feature-text">Low fees</span>
-                    </li>
-                    <li class="ecosystem__feature">
-                    <span class="ecosystem__feature-icon ecosystem__feature-icon--orange">
-                        <img src="src/images/dashboard_icon.svg" alt="" loading="lazy" decoding="async">
-                    </span>
-                        <span class="ecosystem__feature-text">Just one financial dashboard</span>
-                    </li>
-                </ul>
-            </div>
+            <div class="ecosystem__integration-list">
+                <div class="ecosystem__integration-track">
 
-            <div class="ecosystem__integrations">
-                <h5>We work with sellers on:</h5>
-
-                <div class="ecosystem__integration-list">
-                    <div class="ecosystem__integration-track">
-
-                        <div class="ecosystem__integration-group">
-                            <div class="ecosystem__integration"><img src="src/images/amazon_integration_icon.svg" alt="Amazon" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/ebay_integration_icon.svg" alt="eBay" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/esty_integration_icon.svg" alt="Etsy" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/joom_integration_icon.svg" alt="Joom" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/lazada_integration_icon.svg" alt="Lazada" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/shein_integration_icon.svg" alt="Shein" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/goat_integration_icon.svg" alt="GOAT" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/racuten_integration_icon.svg" alt="Rakuten" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/walmart_integration_icon.svg" alt="Walmart" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/mercado-libre_integration_icon.svg" alt="Mercado Libre" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/new-egg_integration_icon.svg" alt="Newegg" loading="lazy" decoding="async"></div>
-                        </div>
-
-                        <div class="ecosystem__integration-group" aria-hidden="true">
-                            <div class="ecosystem__integration"><img src="src/images/amazon_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/ebay_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/esty_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/joom_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/lazada_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/shein_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/goat_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/racuten_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/walmart_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/mercado-libre_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="ecosystem__integration"><img src="src/images/new-egg_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
-                        </div>
-
+                    <div class="ecosystem__integration-group">
+                        <div class="ecosystem__integration"><img src="src/images/amazon_integration_icon.svg" alt="Amazon" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/ebay_integration_icon.svg" alt="eBay" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/esty_integration_icon.svg" alt="Etsy" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/joom_integration_icon.svg" alt="Joom" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/lazada_integration_icon.svg" alt="Lazada" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/shein_integration_icon.svg" alt="Shein" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/goat_integration_icon.svg" alt="GOAT" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/racuten_integration_icon.svg" alt="Rakuten" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/walmart_integration_icon.svg" alt="Walmart" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/mercado-libre_integration_icon.svg" alt="Mercado Libre" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/new-egg_integration_icon.svg" alt="Newegg" loading="lazy" decoding="async"></div>
                     </div>
+
+                    <div class="ecosystem__integration-group" aria-hidden="true">
+                        <div class="ecosystem__integration"><img src="src/images/amazon_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/ebay_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/esty_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/joom_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/lazada_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/shein_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/goat_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/racuten_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/walmart_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/mercado-libre_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ecosystem__integration"><img src="src/images/new-egg_integration_icon.svg" alt="" loading="lazy" decoding="async"></div>
+                    </div>
+
                 </div>
             </div>
+        </div>
 
-            <div class="ecosystem__mentions">
-                <h5>As mentioned on:</h5>
-
-                <div class="ecosystem__mention-list">
-                    <div class="ecosystem__mention"><img src="src/images/business_Insider_metion_icon.svg" alt="Business Insider" loading="lazy" decoding="async"></div>
-                    <div class="ecosystem__mention"><img src="src/images/forbes_metion_icon.svg" alt="Forbes" loading="lazy" decoding="async"></div>
-                    <div class="ecosystem__mention"><img src="src/images/the_new_york_metion_icon.svg" alt="The New York Times" loading="lazy" decoding="async"></div>
-                    <div class="ecosystem__mention"><img src="src/images/tech-crunch_metion_icon.svg" alt="TechCrunch" loading="lazy" decoding="async"></div>
-                    <div class="ecosystem__mention"><img src="src/images/the_wall_street_journal_metion_icon.svg" alt="The Wall Street Journal" loading="lazy" decoding="async"></div>
-                </div>
-            </div>
-
+        <div class="ecosystem__intro" id="infrastructure">
+            <h2 class="ecosystem__title">The financial infrastructure for physical trade</h2>
+            <ul class="ecosystem__features">
+                <li class="ecosystem__feature">
+                    Store and move money
+                    <img class="ecosystem__lock" src="/src/images/trade/lock.webp" alt="" loading="lazy" decoding="async">
+                    <img class="ecosystem__checking" src="/src/images/trade/checking.png" alt="" loading="lazy" decoding="async">
+                </li>
+                <li class="ecosystem__feature">
+                    Provide flexible payment options for your buyers
+                    <img class="ecosystem__receipt" src="/src/images/trade/receipt.webp" alt="" loading="lazy" decoding="async">
+                </li>
+                <li class="ecosystem__feature">
+                    Get financing to avoid cash gaps
+                    <img class="ecosystem__financing" src="/src/images/trade/financing.webp" alt="" loading="lazy" decoding="async">
+                </li>
+                <li class="ecosystem__feature">
+                    Turn idle cash into active capital
+                    <img class="ecosystem__yield" src="/src/images/trade/yield.webp" alt="" loading="lazy" decoding="async">
+                    <img class="ecosystem__interest" src="/src/images/trade/interest.png" alt="" loading="lazy" decoding="async">
+                </li>
+            </ul>
         </div>
     </section>
 
-
-    <section class="accounts">
+    <section class="accounts" id="accounts">
         <!-- фон с линиями (svg) -->
-        <img class="accounts__bg" src="/src/images/accounts/line.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="accounts__bg" src="/src/images/accounts/lines.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
 
         <div class="accounts__main">
 
@@ -296,7 +267,7 @@
                     </div>
 
                     <h3 class="accounts__title" data-reveal>
-                        Make cross-border or local payments with ease
+                        Make cross-border<br>or local payments<br>with ease
                     </h3>
                 </div>
 
@@ -407,7 +378,7 @@
     </section>
 
 
-    <section class="processing">
+    <div class="processing" id="payment-systems">
 
         <!-- логотипы платёжных систем (проявляются из прозрачности по очереди) -->
         <ul class="processing__systems" data-reveal="fade">
@@ -418,169 +389,9 @@
             <li><img class="processing__system" src="/src/images/processing/payments/sepa.svg" alt="SEPA" loading="lazy" decoding="async"></li>
             <li><img class="processing__system" src="/src/images/processing/payments/chaps.svg" alt="CHAPS" loading="lazy" decoding="async"></li>
         </ul>
+    </div>
 
-        <div class="processing__head">
-            <div class="processing__label" data-reveal="fade">
-                <span class="processing__label-brand p3">Tradecamp</span>
-                <span class="processing__label-name p3">Payment processing</span>
-            </div>
-
-            <h3 class="processing__title" data-reveal="rise">World-class payment processing</h3>
-
-            <p class="processing__subtitle p2" data-reveal="rise">Fixed fee 2,9 %. No setup or monthly fees.</p>
-        </div>
-
-        <!-- схема: телефон → flow (линия + ядро) → провайдеры -->
-        <div class="processing__diagram">
-
-            <!-- без анимации -->
-            <img class="processing__phone" src="/src/images/processing/phone.svg" alt="Tradecamp checkout" loading="lazy" decoding="async">
-
-            <div class="processing__flow">
-                <!-- центральный блок (одна карточка): проявляется из прозрачности -->
-                <div class="processing__core" data-reveal="fade">
-                    <div class="processing__core-top">
-                        <img class="processing__core-logo" src="/src/images/tradecamp_logo.svg" alt="Tradecamp" decoding="async">
-                    </div>
-
-                    <div class="processing__core-body">
-                        <ul class="processing__features">
-                            <li class="processing__feature">
-                                <img class="processing__feature-icon" src="/src/images/processing/core/security.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                                <span class="processing__feature-text p2">Security</span>
-                            </li>
-                            <li class="processing__feature">
-                                <img class="processing__feature-icon" src="/src/images/processing/core/risk_engine.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                                <span class="processing__feature-text p2">Risk engine</span>
-                            </li>
-                            <li class="processing__feature">
-                                <img class="processing__feature-icon" src="/src/images/processing/core/analytics.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                                <span class="processing__feature-text p2">Analytics</span>
-                            </li>
-                            <li class="processing__feature">
-                                <img class="processing__feature-icon" src="/src/images/processing/core/support.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                                <span class="processing__feature-text processing__feature-text--small p2">24/7 Support</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- линия: SVG встроен в разметку, чтобы анимировать синий отрезок по самим путям.
-                     Стоит ПОСЛЕ .processing__core — анимация запускается через селектор ~ -->
-                <svg class="processing__connector" viewBox="0 0 810 127" fill="none" aria-hidden="true">
-                    <!-- серые линии (статичные). Начинаются с x=-150: левый край уходит под телефон -->
-                    <path class="processing__line" d="M-150 62.5L750.821 62.5C758.18 62.5 764.145 56.9691 764.145 50.1456L764.145 13.8545C764.145 7.03105 770.11 1.50013 777.468 1.50013L808.095 1.50013"/>
-                    <path class="processing__line" d="M-150 62.5L750.535 62.5C757.93 62.5 763.925 68.2123 763.925 75.2595L763.925 112.741C763.925 119.788 769.92 125.5 777.315 125.5L808.095 125.5"/>
-
-                    <!-- синий отрезок: по одному на каждую ветку, до развилки идут один поверх другого -->
-                    <path class="processing__beam" d="M-150 62.5L750.821 62.5C758.18 62.5 764.145 56.9691 764.145 50.1456L764.145 13.8545C764.145 7.03105 770.11 1.50013 777.468 1.50013L808.095 1.50013"/>
-                    <path class="processing__beam" d="M-150 62.5L750.535 62.5C757.93 62.5 763.925 68.2123 763.925 75.2595L763.925 112.741C763.925 119.788 769.92 125.5 777.315 125.5L808.095 125.5"/>
-                </svg>
-            </div>
-
-            <!-- провайдеры: без анимации -->
-            <ul class="processing__providers">
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/nuvei.svg" alt="Nuvei" loading="lazy" decoding="async"></li>
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/rapyd.svg" alt="Rapyd" loading="lazy" decoding="async"></li>
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/paysafe.svg" alt="Paysafe" loading="lazy" decoding="async"></li>
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/fis.svg" alt="FIS" loading="lazy" decoding="async"></li>
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/payu.svg" alt="PayU" loading="lazy" decoding="async"></li>
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/ppro.svg" alt="ppro" loading="lazy" decoding="async"></li>
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/checkout.svg" alt="Checkout.com" loading="lazy" decoding="async"></li>
-                <li class="processing__provider"><img class="processing__provider-logo" src="/src/images/processing/providers/adyen.svg" alt="Adyen" loading="lazy" decoding="async"></li>
-            </ul>
-
-        </div>
-    </section>
-
-    <section class="payments">
-
-        <div class="payments__header">
-            <h3 class="payments__title">
-                <span class="payments__title-line">The price is the same</span>
-                <span class="payments__title-line">for all cards and digital wallets.</span>
-                <span class="payments__title-line payments__title-line--muted">135 currencies, 30 major banks in the network</span>
-            </h3>
-            <p class="p2 payments__subtitle">
-                + 300 APM's (Alternative payment methods) in Latam, OPAC, Europe, US and Africa
-            </p>
-        </div>
-
-        <!-- Позиции плиток задаёт payments.js через --col / --row (кадры анимации из макета) -->
-        <ul class="payments__grid">
-            <li class="payments__method payments__method--featured">
-                <img class="payments__featured-logo" src="src/images/payments/logo-tradecamp.svg" alt="Tradecamp" loading="lazy" decoding="async">
-            </li>
-
-            <li class="payments__method" data-pay="mastercard"><img class="payments__method-img" src="src/images/payments/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="amex"><img class="payments__method-img" src="src/images/payments/american_express.svg" alt="American Express" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="discover"><img class="payments__method-img" src="src/images/payments/discover.svg" alt="Discover" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="visa"><img class="payments__method-img" src="src/images/payments/visa.svg" alt="Visa" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="cb"><img class="payments__method-img" src="src/images/payments/gb.svg" alt="Cartes Bancaires" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="cashapp"><img class="payments__method-img" src="src/images/payments/cash_app.svg" alt="Cash App" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="alipay"><img class="payments__method-img" src="src/images/payments/alipay.svg" alt="Alipay" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="jcb"><img class="payments__method-img" src="src/images/payments/jcb.svg" alt="JCB" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="sofort"><img class="payments__method-img" src="src/images/payments/sofort.svg" alt="Sofort" loading="lazy" decoding="async"></li>
-
-            <li class="payments__method" data-pay="klarna"><img class="payments__method-img" src="src/images/payments/klarna.svg" alt="Klarna" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="pix"><img class="payments__method-img" src="src/images/payments/pix.svg" alt="Pix" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="boleto"><img class="payments__method-img" src="src/images/payments/boleton.svg" alt="Boleto" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="mercado"><img class="payments__method-img" src="src/images/payments/mercado_pago.svg" alt="Mercado Pago" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="blik"><img class="payments__method-img" src="src/images/payments/blink.svg" alt="BLIK" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="giropay"><img class="payments__method-img" src="src/images/payments/giropay.svg" alt="giropay" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="ideal"><img class="payments__method-img" src="src/images/payments/ideal.svg" alt="iDEAL" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="trustly"><img class="payments__method-img" src="src/images/payments/t.svg" alt="Trustly" loading="lazy" decoding="async"></li>
-            <li class="payments__method" data-pay="paysafe"><img class="payments__method-img" src="src/images/payments/paysavecard.svg" alt="paysafecard" loading="lazy" decoding="async"></li>
-        </ul>
-
-        <ul class="payments__features">
-            <li class="payments__feature">
-                <div class="payments__feature-head">
-                    <img class="payments__feature-icon" src="src/images/payments/timer_icon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                    <h4 class="p2 payments__feature-title">Reduced transaction times.</h4>
-                </div>
-                <p class="p3 payments__feature-text">
-                    Our high-capacity network has an excellent switching speed which reduces transaction times and
-                    increases conversion.
-                </p>
-            </li>
-
-            <li class="payments__feature">
-                <div class="payments__feature-head">
-                    <img class="payments__feature-icon" src="src/images/payments/card_icon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                    <h4 class="p2 payments__feature-title">Payment Orchestration.</h4>
-                </div>
-                <p class="p3 payments__feature-text">
-                    Payment orchestration enhances your success rate by effectively routing and optimising all your
-                    online payment flows.
-                </p>
-            </li>
-
-            <li class="payments__feature">
-                <div class="payments__feature-head">
-                    <img class="payments__feature-icon" src="src/images/payments/circle_arrows_icon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                    <h4 class="p2 payments__feature-title">DCC (Dynamic Currency Conversion).</h4>
-                </div>
-                <p class="p3 payments__feature-text">
-                    Allow international customers to conveniently pay with their home currency with transparent currency
-                    conversion cost, while you benefit from an attractive rebate on every transaction.
-                </p>
-            </li>
-
-            <li class="payments__feature">
-                <div class="payments__feature-head">
-                    <img class="payments__feature-icon" src="src/images/payments/money_icon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                    <h4 class="p2 payments__feature-title">Immediate settlements.</h4>
-                </div>
-                <p class="p3 payments__feature-text">
-                    You wait days until funds from payment processing land in your bank account. With Tradecamp - you
-                    get same-day payouts.
-                </p>
-            </li>
-        </ul>
-    </section>
-
-    <section class="b2b-checkout">
+    <section class="b2b-checkout" id="checkout">
 
         <div class="b2b-checkout__bg" aria-hidden="true">
             <img class="b2b-checkout__bg-img" src="src/images/b2b-checkout/lines-bg.svg" alt="" loading="lazy" decoding="async">
@@ -596,7 +407,8 @@
                     <span class="b2b-checkout__badge-text p3">B2B Checkout</span>
                 </div>
 
-                <h3 class="b2b-checkout__title">B2B Checkout.</h3>
+                <h3 class="b2b-checkout__title">B2B Checkout<br>with BNPL.</h3>
+                <p class="b2b-checkout__subtitle p2">Offer flexible payment methods, including PayLater.</p>
             </header>
 
             <!-- ===== BLOCK 1/3: PayLater ===== -->
@@ -614,239 +426,9 @@
                     </p>
                 </div>
 
-                <!-- Визуал (телефон): анимация стартует, когда блок получает .is-visible -->
-                <div class="phone" data-reveal="fade" aria-hidden="true">
-                    <div class="phone__viewport">
-                        <div class="phone__track">
-
-                            <!-- Кадр 1: выбор способа оплаты -->
-                            <div class="phone__frame">
-                                <ul class="phone__list phone__list--methods">
-                                    <li class="phone__option phone__option--selected phone__option--tap-1">
-                                        <span class="phone__radio phone__radio--active"></span>
-                                        <span class="phone__option-name">Pay Later</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--gradient">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/logo.svg" alt="" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Installments</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--gradient">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/logo.svg" alt="" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Bank transfer</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--bank">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/bank.svg" alt="" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Credit/Debit cards</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async">
-                            </span>
-                            <span class="phone__logo">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/visa.svg" alt="Visa" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Digital Wallets</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--paypal">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/paypal.svg" alt="PayPal" loading="lazy" decoding="async">
-                            </span>
-                            <span class="phone__logo">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/apple-pay.svg" alt="Apple Pay" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                </ul>
-                                <div class="phone__button phone__button--tap-1">
-                                    <span class="phone__button-text">Confirm</span>
-                                </div>
-                            </div>
-
-                            <!-- Кадр 2: условия оплаты -->
-                            <div class="phone__frame">
-                                <div class="phone__terms-logo">
-                                    <img src="src/images/b2b-checkout/phone/box.svg" alt="" loading="lazy" decoding="async">
-                                </div>
-                                <span class="phone__terms-title">FMCG goods</span>
-                                <ul class="phone__list phone__list--terms">
-                                    <li class="phone__option phone__option--term phone__option--featured phone__option--selected phone__option--tap-2">
-                                        <span class="phone__radio phone__radio--active"></span>
-                                        <span class="phone__option-name">Pay in 30 days</span>
-                                        <ul class="phone__option-desc">
-                                            <li>No interest. No fees.</li>
-                                            <li>paid by bank transfer</li>
-                                        </ul>
-                                    </li>
-                                    <li class="phone__option phone__option--term">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Pay in 60 days</span>
-                                    </li>
-                                    <li class="phone__option phone__option--term">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Pay in 90 days</span>
-                                    </li>
-                                </ul>
-                                <div class="phone__button phone__button--tap-2">
-                                    <span class="phone__button-text">Continue</span>
-                                </div>
-                            </div>
-
-                            <!-- Кадр 3: проверка покупателя -->
-                            <div class="phone__frame">
-                                <img class="phone__card" src="src/images/b2b-checkout/phone/card.svg" alt="Trade &amp; Co, GmBH" loading="lazy" decoding="async">
-                                <ul class="phone__list phone__list--checks">
-                                    <li class="phone__option phone__option--check phone__option--selected phone__option--check-1">
-                                        <span class="phone__radio phone__radio--active"></span>
-                                        <span class="phone__option-name">Authenticated buyer</span>
-                                    </li>
-                                    <li class="phone__option phone__option--check phone__option--selected phone__option--check-2">
-                                        <span class="phone__radio phone__radio--active"></span>
-                                        <span class="phone__option-name">Eligible for PayLater</span>
-                                    </li>
-                                    <li class="phone__limit">
-                                        Available spending limit: <span class="phone__limit-value">£30,000</span>
-                                    </li>
-                                </ul>
-                                <div class="phone__button phone__button--tap-3">
-                                    <span class="phone__button-text">Continue</span>
-                                </div>
-                            </div>
-
-                            <!-- Кадр 4: заказ оформлен (целиком помещается в экран) -->
-                            <div class="phone__frame phone__frame--success">
-                                <img class="phone__success-logo" src="src/images/tradecamp_logo_white-text.svg" alt="Tradecamp" loading="lazy" decoding="async">
-                                <div class="phone__success-card">
-                    <span class="phone__success-badge">
-                        <img src="src/images/b2b-checkout/phone/success.svg" alt="" loading="lazy" decoding="async">
-                    </span>
-                                    <span class="phone__success-title">Order was successful!</span>
-                                    <span class="phone__success-text">Your order has been successfully placed and an email confirmation should arrive in your inbox shortly</span>
-                                </div>
-                                <span class="phone__success-subtitle">Payment details for your FMCG Wholesaler, GmBH purchase.</span>
-                                <span class="phone__success-note">Thank you for choosing pay by invoice with Tradecamp for your FMCG Wholesaler, GmBH purchase.</span>
-                                <span class="phone__divider"></span>
-                                <div class="phone__details-box">
-                                    <img class="phone__details-bg" src="src/images/b2b-checkout/phone/payment_details-bg.svg" alt="" loading="lazy" decoding="async">
-                                    <dl class="phone__details">
-                                        <div class="phone__detail">
-                                            <dt class="phone__detail-label">Buyer</dt>
-                                            <dd class="phone__detail-value">Trade &amp; Co, GmBH</dd>
-                                        </div>
-                                        <div class="phone__detail">
-                                            <dt class="phone__detail-label">Recipient</dt>
-                                            <dd class="phone__detail-value">FMCG Wholesaler, GmBH purchase.</dd>
-                                        </div>
-                                        <div class="phone__detail">
-                                            <dt class="phone__detail-label">IBAN</dt>
-                                            <dd class="phone__detail-value">DE4549771789983448</dd>
-                                        </div>
-                                        <div class="phone__detail">
-                                            <dt class="phone__detail-label">BIC</dt>
-                                            <dd class="phone__detail-value">STBKTNTT</dd>
-                                        </div>
-                                        <div class="phone__detail">
-                                            <dt class="phone__detail-label">BANK</dt>
-                                            <dd class="phone__detail-value">Sparkasse</dd>
-                                        </div>
-                                        <div class="phone__detail">
-                                            <dt class="phone__detail-label">Reference</dt>
-                                            <dd class="phone__detail-value">AR22022490</dd>
-                                        </div>
-                                    </dl>
-                                </div>
-                            </div>
-
-                            <!-- Кадр 5: копия первого в исходном состоянии (для бесшовного цикла) -->
-                            <div class="phone__frame">
-                                <ul class="phone__list phone__list--methods">
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Pay Later</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--gradient">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/logo.svg" alt="" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Installments</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--gradient">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/logo.svg" alt="" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Bank transfer</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--bank">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/bank.svg" alt="" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Credit/Debit cards</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async">
-                            </span>
-                            <span class="phone__logo">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/visa.svg" alt="Visa" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                    <li class="phone__option">
-                                        <span class="phone__radio"></span>
-                                        <span class="phone__option-name">Digital Wallets</span>
-                                        <span class="phone__logos">
-                            <span class="phone__logo phone__logo--paypal">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/paypal.svg" alt="PayPal" loading="lazy" decoding="async">
-                            </span>
-                            <span class="phone__logo">
-                                <img class="phone__logo-img" src="src/images/b2b-checkout/phone/apple-pay.svg" alt="Apple Pay" loading="lazy" decoding="async">
-                            </span>
-                        </span>
-                                    </li>
-                                </ul>
-                                <div class="phone__button">
-                                    <span class="phone__button-text">Confirm</span>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <!-- Шапка: заголовок меняется по экранам, лого справа — с экрана с картой (кадры 3–4) -->
-                    <header class="phone__header">
-                        <span class="phone__header-titles">
-                            <span class="phone__header-title phone__header-title--1">Payment Method</span>
-                            <span class="phone__header-title phone__header-title--2">PayLater</span>
-                            <span class="phone__header-title phone__header-title--3">Buyer Authentication</span>
-                        </span>
-                        <img class="phone__header-logo" src="src/images/tradecamp_logo.svg" alt="Tradecamp" decoding="async">
-                    </header>
-                </div>
-
+                <video class="b2b-checkout__visual" data-motion data-reveal="fade"
+                       muted loop playsinline preload="none" aria-hidden="true"
+                       poster="/src/images/b2b-checkout/payment.webp" src="/src/videos/paylater.mp4"></video>
             </div>
             <!-- ===== /BLOCK 1/3 ===== -->
 
@@ -864,7 +446,7 @@
 
                 <div class="terms-block__row">
                     <div class="terms-block__content">
-                        <h4 class="terms-block__title" data-reveal="up">Eliminate the hassle of negotiating payment terms.</h4>
+                        <h4 class="terms-block__title" data-reveal="up">Eliminate the hassle<br> of negotiating<br> payment terms.</h4>
 
                         <p class="terms-block__text p2" data-reveal="up" style="--reveal-delay: .1s">
                             Send your buyers a <span class="terms-block__accent">unique link</span>
@@ -956,10 +538,10 @@
 
                 <div class="flexible-terms__row">
                     <div class="flexible-terms__content">
-                        <h4 class="flexible-terms__title" data-reveal="up">Flexible payment terms<br>grow sales</h4>
+                        <h4 class="flexible-terms__title" data-reveal="up">Flexible payment terms<br> grow sales</h4>
 
                         <p class="p2 flexible-terms__text" data-reveal="up" style="--reveal-delay: .1s">
-                            Give buyers the choice of <b>30, 45 and 60-day</b> terms. instant spending limit
+                            Give buyers the choice of <b>30, 45, 60 and 90-day</b> terms. instant spending limit
                             decisions and flexible terms mean bigger deals, more often.
                         </p>
 
@@ -994,7 +576,10 @@
                             <img class="flexible-terms__chart-img" src="src/images/b2b-checkout/chart.svg" alt="" loading="lazy" decoding="async">
 
                             <div class="flexible-terms__timer" data-reveal="up" style="--reveal-delay: .35s">
-                                <img src="src/images/b2b-checkout/comp.gif" alt="" loading="lazy" decoding="async">
+                                <picture>
+                                    <source media="(prefers-reduced-motion: reduce)" srcset="/src/images/b2b-checkout/timer.webp">
+                                    <img src="/src/images/b2b-checkout/comp.gif" alt="" loading="lazy" decoding="async">
+                                </picture>
                             </div>
                         </div>
 
@@ -1013,7 +598,7 @@
         </div>
     </section>
 
-    <section class="cashflow">
+    <section class="cashflow" id="cashflow">
 
         <div class="cashflow__hero" data-reveal-group>
             <div class="cashflow__hero-left">
@@ -1164,7 +749,7 @@
 
     </section>
 
-    <section class="how-to-apply">
+    <section class="how-to-apply" id="apply">
         <h3 class="how-to-apply__title" data-reveal>
             How to apply <span class="how-to-apply__title-accent">for a Cashflow?</span>
         </h3>
@@ -1204,7 +789,7 @@
         </ol>
 
         <div class="how-to-apply__action">
-            <a class="how-to-apply__btn" href="#" data-reveal>Apply now</a>
+            <button class="how-to-apply__btn" type="button" data-reveal>Apply now</button>
             <p class="how-to-apply__note" data-reveal style="--reveal-delay: .12s">
                 No obligation, personalized quote.
                 <span class="how-to-apply__note-accent">Cover cash gap with Tradecamp.</span>
@@ -1265,18 +850,25 @@
             </div>
 
             <!-- Yield -->
-            <div class="cashback-reviews__card cashback-reviews__card--yield" data-reveal>
+            <div class="cashback-reviews__card cashback-reviews__card--yield" id="treasury" data-reveal>
                 <div class="cashback-reviews__yield-text">
+                    <div class="accounts__label">
+                        <img class="accounts__label-icon" src="/src/images/cashback_reviews/treasury.svg" alt="" loading="lazy" decoding="async">
+                        <div class="accounts__label-pill">
+                            <span class="accounts__label-brand p3">Tradecamp</span>
+                            <span class="accounts__label-name p3">Treasury</span>
+                        </div>
+                    </div>
                     <h4 class="cashback-reviews__yield-title">
-                        Up to 4.04% annual percentage yield with $3M FDIC insurance<sup>2</sup>
+                        Up to 4.04% annual<br> percentage yield with<br> $3M FDIC insurance<sup>2</sup>
                     </h4>
                     <p class="p4 cashback-reviews__yield-desc">
                         Maximize your returns with competitive yields on checking and savings, automatically optimized with $3M FDIC insurance on deposits through Thread Bank, member FDIC, for total peace of mind.
                     </p>
-                    <a class="cashback-reviews__link" href="#">
-                        <span>Learn more about banking</span>
+                    <button class="cashback-reviews__link button" type="button">
+                        <span>Learn more about treasury</span>
                         <img src="src/images/cashback_reviews/right-arrow_icon.svg" alt="" loading="lazy" decoding="async">
-                    </a>
+                    </button>
                 </div>
 
                 <div class="cashback-reviews__yield-panel">
@@ -1313,6 +905,34 @@
                             <span>4.04%</span>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <div class="cashback-reviews__card expense-cards" id="cards" data-reveal>
+                <div class="expense-cards__content">
+                    <p class="expense-cards__label"><strong>Tradecamp</strong> Cards &amp; expense management</p>
+                    <h3 class="expense-cards__title">
+                        <span>Cards built for<br> flexible spending,</span>
+                        and cash back in<br> your pocket
+                    </h3>
+                    <p class="expense-cards__description p2">Cards that match your brand’s cash flow—<br>
+                        choose between extended repayment options<br>
+                        or cash back rewards with no earnings cap.</p>
+                </div>
+                <div class="expense-cards__visual" aria-hidden="true">
+                    <svg class="expense-cards__orbit" viewBox="0 0 494 494" fill="none">
+                        <circle cx="247" cy="247" r="246.5" stroke="currentColor" stroke-dasharray="12 12"/>
+                    </svg>
+                    <img class="expense-cards__stack" src="/src/images/cards/expenses.png" alt="" loading="lazy" decoding="async">
+                    <span class="expense-cards__service expense-cards__service--google">
+                        <img src="/src/images/cards/google.webp" alt="" loading="lazy" decoding="async">
+                    </span>
+                    <span class="expense-cards__service expense-cards__service--fedex">
+                        <img src="/src/images/cards/fedex.webp" alt="" loading="lazy" decoding="async">
+                    </span>
+                    <span class="expense-cards__service expense-cards__service--facebook">
+                        <img src="/src/images/cards/facebook.webp" alt="" loading="lazy" decoding="async">
+                    </span>
                 </div>
             </div>
 
@@ -1353,9 +973,7 @@
         </div>
     </section>
 
-    <section class="client-profile" data-reveal-scope>
-        <img class="client-profile__lines" src="src/images/client_profile/lines_bg.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-
+    <section class="client-profile" id="clients" data-reveal-scope>
         <div class="client-profile__container">
             <h5 class="client-profile__title" data-reveal>
                 Tradecamp business account is perfect for international traders, marketplace sellers, ecommerce brands, B2B webshops
@@ -1445,10 +1063,22 @@
                             <img class="client-profile__icon" src="src/images/client_profile/paylater_icon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
                             <span class="client-profile__label-text">Turnover</span>
                         </dt>
-                        <dd class="p2 client-profile__value">$&nbsp;5&nbsp;mil per annum</dd>
+                        <dd class="p2 client-profile__value">$&nbsp;5&nbsp;mil per year</dd>
                     </div>
                 </dl>
             </div>
+        </div>
+    </section>
+
+    <section class="ecosystem__mentions">
+        <h2>As mentioned on:</h2>
+
+        <div class="ecosystem__mention-list">
+            <div class="ecosystem__mention"><img src="src/images/business_Insider_metion_icon.svg" alt="Business Insider" loading="lazy" decoding="async"></div>
+            <div class="ecosystem__mention"><img src="src/images/forbes_metion_icon.svg" alt="Forbes" loading="lazy" decoding="async"></div>
+            <div class="ecosystem__mention"><img src="src/images/the_new_york_metion_icon.svg" alt="The New York Times" loading="lazy" decoding="async"></div>
+            <div class="ecosystem__mention"><img src="src/images/tech-crunch_metion_icon.svg" alt="TechCrunch" loading="lazy" decoding="async"></div>
+            <div class="ecosystem__mention"><img src="src/images/the_wall_street_journal_metion_icon.svg" alt="The Wall Street Journal" loading="lazy" decoding="async"></div>
         </div>
     </section>
 
@@ -1470,15 +1100,13 @@
                         We are 10x better and 10x cheaper<br>
                         than any traditional trade bank
                     </p>
-                    <a class="footer__btn" href="#" data-reveal-child style="--reveal-delay: 0.6s">Get started</a>
+                    <a class="footer__btn" href="#signup-email" data-reveal-child style="--reveal-delay: 0.6s">Get started</a>
                 </div>
             </div>
 
             <p class="footer__slogan" data-reveal>
                 Banking is necessary, <span class="footer__accent">Banks are not</span>
             </p>
-
-            <div class="footer__divider"></div>
 
             <div class="footer__company">
                 <a href="/" class="footer__logo-link">
@@ -1495,13 +1123,13 @@
                 <div class="footer__col">
                     <p class="footer__col-title">What you get</p>
                     <ul class="footer__list">
-                        <li><a class="footer__link" href="#">Business account</a></li>
-                        <li><a class="footer__link" href="#">Payment processing</a></li>
-                        <li><a class="footer__link" href="#">B2B Checkout</a></li>
-                        <li><a class="footer__link" href="#">Cards</a></li>
-                        <li><a class="footer__link" href="#">Capital</a></li>
-                        <li><a class="footer__link" href="#">Cashflow</a></li>
-                        <li><a class="footer__link" href="#">Treasury</a></li>
+                        <li><a class="footer__link" href="#accounts">Business account</a></li>
+                        <li><a class="footer__link" href="#payment-systems">Payment processing</a></li>
+                        <li><a class="footer__link" href="#checkout">B2B Checkout</a></li>
+                        <li><a class="footer__link" href="#cards">Cards</a></li>
+                        <li><a class="footer__link" href="#apply">Capital</a></li>
+                        <li><a class="footer__link" href="#cashflow">Cashflow</a></li>
+                        <li><a class="footer__link" href="#treasury">Treasury</a></li>
                     </ul>
                 </div>
 
@@ -1560,41 +1188,26 @@
 
             <div class="footer__bottom">
                 <div class="footer__lang" data-lang-select data-value="us">
-                    <button class="footer__lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" data-lang-toggle>
+                    <button class="footer__lang-toggle" type="button" aria-haspopup="listbox" aria-controls="regions" aria-expanded="false" data-lang-toggle>
                     <span class="footer__lang-current">
-                        <img class="footer__lang-flag" src="src/images/footer/flag-us.svg" alt="" data-lang-current-flag loading="lazy" decoding="async">
+                        <img class="footer__lang-flag" src="src/images/accounts/countries/usa.svg" alt="" data-lang-current-flag loading="lazy" decoding="async">
                         <span class="footer__lang-label" data-lang-current-label>United States</span>
                     </span>
-                        <img class="footer__lang-arrow" src="src/images/footer/arrow-down_icon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                        <img class="footer__lang-arrow" src="src/images/header__arrow-down.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     </button>
 
-                    <ul class="footer__lang-list" role="listbox" data-lang-list>
-                        <li class="footer__lang-option is-selected" role="option" tabindex="0" aria-selected="true"
-                            data-lang-option data-value="us" data-label="United States" data-flag="src/images/footer/flag-us.svg">
-                            <img class="footer__lang-flag" src="src/images/footer/flag-us.svg" alt="" loading="lazy" decoding="async">
+                    <ul class="footer__lang-list" role="listbox" id="regions" aria-label="Region" data-lang-list>
+                        <li class="footer__lang-option" role="option" tabindex="-1" aria-selected="true"
+                            data-lang-option data-value="us">
+                            <img class="footer__lang-flag" src="src/images/accounts/countries/usa.svg" alt="" loading="lazy" decoding="async">
                             <span class="footer__lang-label">United States</span>
                         </li>
-                        <li class="footer__lang-option" role="option" tabindex="0" aria-selected="false"
-                            data-lang-option data-value="eu" data-label="European Union" data-flag="src/images/footer/flag-eu.svg">
-                            <img class="footer__lang-flag" src="src/images/footer/flag-eu.svg" alt="" loading="lazy" decoding="async">
+                        <li class="footer__lang-option" role="option" tabindex="-1" aria-selected="false"
+                            data-lang-option data-value="eu">
+                            <img class="footer__lang-flag" src="src/images/accounts/countries/eur.svg" alt="" loading="lazy" decoding="async">
                             <span class="footer__lang-label">European Union</span>
                         </li>
                     </ul>
-                </div>
-
-                <div class="footer__social">
-                    <a class="footer__social-link" href="#" aria-label="Facebook">
-                        <img src="src/images/footer/facebook.svg" alt="" loading="lazy" decoding="async">
-                    </a>
-                    <a class="footer__social-link" href="#" aria-label="LinkedIn">
-                        <img src="src/images/footer/linkedin.svg" alt="" loading="lazy" decoding="async">
-                    </a>
-                    <a class="footer__social-link footer__social-link--whatsapp" href="#" aria-label="WhatsApp">
-                        <img src="src/images/footer/whatsapp.svg" alt="" loading="lazy" decoding="async">
-                    </a>
-                    <a class="footer__social-link footer__social-link--x" href="#" aria-label="X">
-                        <img src="src/images/footer/x.svg" alt="" loading="lazy" decoding="async">
-                    </a>
                 </div>
             </div>
 
@@ -1605,12 +1218,10 @@
                 API Status
             </a>
 
-            <div class="footer__divider footer__divider--full"></div>
-
             <div class="footer__legal">
                 <p>
                     © 2026 Tradecamp, Tradecamp Inc and the Tradecamp logo are trademarks of the company.<br>
-                    Tradecamp is a financial technology company, not a bank. Banking services are provided by Thread Bank, Member FDIC. and The Currency Cloud Inc., pursuant to the money transmitter regulations of the various States where it is licensed, NMLS ID: 1428924.
+                    Tradecamp is a financial technology company, not a bank. Banking services are provided by Thread Bank, Member FDIC. and The Currency Cloud Inc., pursuant<br>to the money transmitter regulations of the various States where it is licensed, NMLS ID: 1428924.
                 </p>
                 <p>The Currency Cloud Inc. is registered with FinCEN under registration number 31000112572477</p>
                 <p>
@@ -1628,14 +1239,14 @@
 
 </main>
 
+<script type="module" src="src/animations/header.js"></script>
 <script type="module" src="src/animations/carousel.js"></script>
 
-<script type="module" src="src/animations/ecosystem_title-highlight.js"></script>
 <script type="module" src="src/animations/ecosystem_mentions-reval.js"></script>
 
 <script type="module" src="src/animations/accounts.js"></script>
 <script type="module" src="src/animations/processing.js"></script>
-<script type="module" src="src/animations/payments.js"></script>
+<script type="module" src="src/animations/videos.js"></script>
 <script type="module" src="src/animations/b2b-checkout.js"></script>
 <script type="module" src="src/animations/cashflow.js"></script>
 <script type="module" src="src/animations/how-to-apply.js"></script>

@@ -3,7 +3,7 @@
 @use '../mixins';
 
 // Светло-зеленый фон бейджа и пилюли "With tradecamp" (в переменных такого нет — при желании вынести в variables)
-$cashflow-green-soft: color.change(variables.$color-green, $alpha: 30%);
+$cashflow-green-soft: color.change(variables.$color-green, $alpha: 25%);
 
 // Параметры анимации появления
 $cashflow-anim-duration: 0.8s;
@@ -17,7 +17,7 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   margin-right: auto;
   // margin-top: -128, position и z-index уже задаёт правило `.b2b-checkout + *`,
   // здесь не дублируем. Нижний заход на следующую черную секцию:
-  @include mixins.fluid-vw(margin-bottom, -118);
+  @include mixins.fluid-vw(margin-bottom, -114);
 
   // ---------- Hero (первая белая карточка) ----------
   &__hero {
@@ -25,7 +25,7 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     justify-content: space-between;
     background: variables.$color-white;
     box-shadow: 0 4px 40px variables.$color-black-10;
-    @include mixins.fluid-vw(border-radius, 24);
+    @include mixins.fluid-vw(border-radius, 16);
     @include mixins.fluid-vw(padding-top, 14);
     @include mixins.fluid-vw(padding-right, 22);
     @include mixins.fluid-vw(padding-bottom, 16);
@@ -36,9 +36,9 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
-    @include mixins.fluid-vw(padding-top, 25);
+    @include mixins.fluid-vw(padding-top, 26);
     @include mixins.fluid-vw(padding-right, 20);
-    @include mixins.fluid-vw(padding-bottom, 35);
+    @include mixins.fluid-vw(padding-bottom, 33);
   }
 
   // бейдж: круг с $ + пилюля
@@ -80,12 +80,15 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     border-radius: 999px;
     background: $cashflow-green-soft;
     color: #2D4A3A; // темно-зеленый с макета, в палитре нет
-    font-weight: 300;
+    @include mixins.fluid-vw(font-size, 18);
+    font-weight: 400;
+    letter-spacing: -0.02em;
     @include mixins.fluid-vw(padding-left, 20);
     @include mixins.fluid-vw(padding-right, 20);
   }
 
   &__badge-brand {
+    letter-spacing: -0.02em;
     font-weight: 700;
     @include mixins.fluid-vw(font-size, 20);
     font-family: 'BR Sonoma', sans-serif;
@@ -101,12 +104,13 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   }
 
   &__title {
-    @include mixins.fluid-vw(margin-top, 18);
-    @include mixins.fluid-vw(max-width, 440);
+    @include mixins.fluid-vw(margin-top, 19);
+    @include mixins.fluid-vw(max-width, 425);
   }
 
   // прижат к низу карточки
   &__note {
+    letter-spacing: -0.02em;
     margin-top: auto;
     font-weight: 600;
     @include mixins.fluid-vw(max-width, 270);
@@ -118,13 +122,12 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     position: relative;
     flex-shrink: 0;
     overflow: hidden;
-    background: variables.$color-black-10;
-    box-shadow: inset 0 0 24px variables.$color-black-5;
+    background: #EBEDF1;
     @include mixins.fluid-vw(width, 769);
-    @include mixins.fluid-vw(border-radius, 24);
+    @include mixins.fluid-vw(border-radius, 16);
     @include mixins.fluid-vw(padding-top, 23);
     @include mixins.fluid-vw(padding-right, 31);
-    @include mixins.fluid-vw(padding-bottom, 21);
+    @include mixins.fluid-vw(padding-bottom, 20);
     @include mixins.fluid-vw(padding-left, 48);
   }
 
@@ -161,7 +164,7 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   &__table-body {
     @include mixins.fluid-vw(padding-top, 27);
     @include mixins.fluid-vw(padding-right, 32);
-    @include mixins.fluid-vw(padding-bottom, 31);
+    @include mixins.fluid-vw(padding-bottom, 33);
     @include mixins.fluid-vw(padding-left, 38);
   }
 
@@ -176,7 +179,7 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   // --- шапка колонок ---
   &__table-cols {
     align-items: center;
-    @include mixins.fluid-vw(margin-bottom, 24);
+    @include mixins.fluid-vw(margin-bottom, 22);
   }
 
   &__table-col {
@@ -184,21 +187,22 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     align-items: center;
     white-space: nowrap;
     @include mixins.fluid-vw(gap, 5);
-    @include mixins.fluid-vw(padding-top, 7);
-    @include mixins.fluid-vw(padding-bottom, 7);
+    @include mixins.fluid-vw(height, 31);
     @include mixins.fluid-vw(padding-left, 12);
     @include mixins.fluid-vw(padding-right, 12);
     @include mixins.fluid-vw(border-radius, 6);
 
     &--without {
       justify-self: end;
-      background: #FDE6E4; // нет в палитре
-      color: #EE5A4F;      // нет в палитре
+      background: #FEF2F0;
+      color: #F47968;
       @include mixins.fluid-vw(margin-right, 8);
     }
 
     &--with {
       justify-self: start;
+      justify-content: center;
+      @include mixins.fluid-vw(width, 181);
       background: $cashflow-green-soft;
       color: variables.$color-green-10;
       @include mixins.fluid-vw(margin-left, 10);
@@ -212,6 +216,7 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
 
   // --- строки ---
   &__table-row {
+    @include mixins.fluid-vw(height, 65);
     border-top: 1px solid variables.$color-black-10;
 
     &:last-of-type {
@@ -223,7 +228,8 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   &__table-cell {
     white-space: nowrap;
     @include mixins.fluid-vw(padding-top, 6);
-    @include mixins.fluid-vw(padding-bottom, 31);
+    @include mixins.fluid-vw(font-size, 16);
+    @include mixins.fluid-vw(line-height, 21);
   }
 
   &__table-label {
@@ -234,7 +240,7 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     display: flex;
     justify-content: flex-end;
     align-items: flex-start;
-    font-weight: 500;
+    font-weight: 600;
     color: variables.$color-black-70;
     @include mixins.fluid-vw(padding-right, 17);
 
@@ -264,6 +270,7 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   }
 
   &__table-fees {
+    @include mixins.fluid-vw(font-size, 14);
     position: absolute;
     top: 100%;
     right: 0;
@@ -273,8 +280,10 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   }
 
   &__table-note {
+    @include mixins.fluid-vw(font-size, 16);
+    @include mixins.fluid-vw(line-height, 26);
     color: variables.$color-black-70;
-    @include mixins.fluid-vw(margin-top, 31);
+    @include mixins.fluid-vw(margin-top, 32);
     @include mixins.fluid-vw(margin-left, -5);
   }
 
@@ -287,8 +296,8 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     overflow: hidden;
     background: variables.$color-white;
     box-shadow: 0 4px 40px variables.$color-black-10;
-    @include mixins.fluid-vw(margin-top, 25);
-    @include mixins.fluid-vw(border-radius, 24);
+    @include mixins.fluid-vw(margin-top, 24);
+    @include mixins.fluid-vw(border-radius, 16);
     @include mixins.fluid-vw(padding-top, 64);
     @include mixins.fluid-vw(padding-right, 98);
     @include mixins.fluid-vw(padding-bottom, 82);
@@ -317,9 +326,9 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
   &__why-features {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    @include mixins.fluid-vw(width, 655);
-    @include mixins.fluid-vw(margin-top, 80);
-    @include mixins.fluid-vw(column-gap, 55);
+    @include mixins.fluid-vw(width, 677);
+    @include mixins.fluid-vw(margin-top, 84);
+    @include mixins.fluid-vw(column-gap, 34);
     @include mixins.fluid-vw(row-gap, 58);
   }
 
@@ -348,8 +357,8 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    @include mixins.fluid-vw(width, 369);
-    @include mixins.fluid-vw(gap, 13);
+    @include mixins.fluid-vw(width, 370);
+    @include mixins.fluid-vw(gap, 12);
   }
 
   &__why-item {
@@ -359,8 +368,9 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     box-shadow: 0 4px 24px variables.$color-black-10;
     @include mixins.fluid-vw(gap, 22);
     @include mixins.fluid-vw(border-radius, 6);
-    @include mixins.fluid-vw(padding-top, 14);
-    @include mixins.fluid-vw(padding-bottom, 14);
+    @include mixins.fluid-vw(height, 58);
+    @include mixins.fluid-vw(font-size, 16);
+    @include mixins.fluid-vw(line-height, 26);
     @include mixins.fluid-vw(padding-right, 16);
     @include mixins.fluid-vw(padding-left, 21);
 
@@ -383,16 +393,20 @@ $cashflow-anim-offset: 60; // px макета, переводится во vw
     width: 100%;
     border: none;
     cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
+    font-family: 'NeueAugenblick', sans-serif;
+    font-weight: 700;
     color: variables.$color-black;
-    background: variables.$orange-gradient-1;
+    background: variables.$landing-gradient-soft;
     box-shadow: 0 4px 24px variables.$color-black-10;
-    @include mixins.fluid-vw(gap, 14);
-    @include mixins.fluid-vw(margin-top, 1);
-    @include mixins.fluid-vw(padding-top, 10);
-    @include mixins.fluid-vw(padding-bottom, 10);
-    @include mixins.fluid-vw(border-radius, 6);
+    @include mixins.fluid-vw(font-size, 16);
+    @include mixins.fluid-vw(gap, 10);
+    @include mixins.fluid-vw(height, 48);
+    @include mixins.fluid-vw(border-radius, 8);
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.06);
+    }
   }
 
   // стрелка в кнопке (svg)

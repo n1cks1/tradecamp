@@ -1,10 +1,10 @@
 @use 'sass:color';
-@use 'sass:math';
 @use '../variables';
 @use '../mixins';
 
 // Цвета, которых нет в переменных проекта (при желании вынести в variables)
-$b2b-checkout-bg: #131418;
+$b2b-text: rgba(255, 255, 255, 0.7);
+$b2b-gradient: linear-gradient(96deg, #96FBC4 37%, #F9F586 155%);
 $b2b-line-color: #4D4D4D;
 $b2b-runner-color: #F9F586;
 $b2b-runner-width: 1.5;   // толщина бегущего элемента (как у самой линии)
@@ -23,8 +23,8 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   justify-content: center;
   border-radius: 50%;
   background-color: variables.$color-green-10; // непрозрачный — линия прячется за иконкой
-  @include mixins.fluid-vw(width, 46);
-  @include mixins.fluid-vw(height, 46);
+  @include mixins.fluid-vw(width, 45);
+  @include mixins.fluid-vw(height, 45);
 
   img {
     display: block;
@@ -42,11 +42,13 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
   overflow: hidden;
   box-sizing: border-box;
-  background-color: $b2b-checkout-bg;
-  @include mixins.fluid-vw(border-top-left-radius, 60);
-  @include mixins.fluid-vw(border-top-right-radius, 60);
-  @include mixins.fluid-vw(border-bottom-left-radius, 64);
-  @include mixins.fluid-vw(border-bottom-right-radius, 64);
+  background-color: variables.$color-dark;
+  @include mixins.fluid-vw(border-radius, 55);
+
+  .p2 {
+    letter-spacing: -0.006em;
+  }
+
   // 194 — от кнопки PayLater до белой карточки, 128 — нахлёст следующей секции
   @include mixins.fluid-vw(padding-bottom, 322);
 
@@ -70,7 +72,7 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   &__inner {
     position: relative;
     z-index: 1;
-    @include mixins.fluid-vw(padding-top, 112);
+    @include mixins.fluid-vw(padding-top, 110);
     @include mixins.fluid-vw(padding-left, 160);
     @include mixins.fluid-vw(padding-right, 160);
   }
@@ -86,39 +88,41 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   &__badge {
     display: inline-flex;
     align-items: center;
-    background-color: variables.$color-black;
+    height: mixins.fluid-value-vw(48);
+    min-width: mixins.fluid-value-vw(301);
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.24),
+                inset -1px -1px 1px rgba(255, 255, 255, 0.1);
     border-radius: 999px;
     @include mixins.fluid-vw(gap, 14);
-    @include mixins.fluid-vw(padding-top, 8);
-    @include mixins.fluid-vw(padding-bottom, 8);
-    @include mixins.fluid-vw(padding-left, 20);
-    @include mixins.fluid-vw(padding-right, 20);
+    @include mixins.fluid-vw(padding-inline, 20);
   }
 
   &__badge-brand,
   &__badge-text {
-    color: variables.$color-white;
+    color: #F0F0F0;
   }
 
   &__badge-brand {
     font-family: 'BR Sonoma', sans-serif;
     font-weight: 700;
+    letter-spacing: -0.02em;
     @include mixins.fluid-vw(font-size, 20);
   }
 
   &__badge-divider {
     display: block;
     width: 1px;
-    align-self: stretch;
-    background-color: variables.$color-white;
-    @include mixins.fluid-vw(margin-top, 4);
-    @include mixins.fluid-vw(margin-bottom, 4);
+    @include mixins.fluid-vw(height, 24);
+    background-color: #F0F0F0;
   }
 
   &__title {
-    @include mixins.fluid-vw(line-height, 66);
-    @include mixins.fluid-vw(margin-top, 24);
-    background: variables.$green-gradient-1;
+    letter-spacing: -0.01em;
+    @include mixins.fluid-vw(margin-top, 20);
+    background: $b2b-gradient;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -126,12 +130,18 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   // ---------- Блок 1 ----------
+  &__subtitle {
+    @include mixins.fluid-vw(margin-top, 14);
+    color: $b2b-text;
+  }
+
   &__block {
     display: flex;
     align-items: center;
     justify-content: space-between;
     @include mixins.fluid-vw(gap, 40);
-    @include mixins.fluid-vw(margin-top, 112);
+    @include mixins.fluid-vw(margin-top, 111);
+    @include mixins.fluid-vw(margin-left, 2);
   }
 
   &__content {
@@ -148,31 +158,31 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   &__block-title {
     color: variables.$color-white;
-    @include mixins.fluid-vw(margin-top, 32);
+    @include mixins.fluid-vw(font-size, 42);
+    @include mixins.fluid-vw(line-height, 50);
+    @include mixins.fluid-vw(margin-top, 20);
   }
 
   &__block-text {
-    color: color.change(variables.$color-white, $alpha: 60%);
+    color: $b2b-text;
     @include mixins.fluid-vw(margin-top, 16);
   }
 
   &__visual {
     flex-shrink: 0;
-    @include mixins.fluid-vw(width, 314);
-  }
-
-  &__visual-img {
-    display: block;
-    width: 100%;
-    height: auto;
+    @include mixins.fluid-vw(width, 313);
+    @include mixins.fluid-vw(height, 411);
+    @include mixins.fluid-vw(border-radius, 6);
+    object-fit: cover;
   }
 
   // ---------- Пунктир с иконкой (блоки 2 и 3) ----------
   // Без JS иконка стоит внизу линии, JS поднимает её и опускает по скроллу
   &__track {
-    position: relative;
-    @include mixins.fluid-vw(width, 46);
-    @include mixins.fluid-vw(height, 200);
+    position: absolute;
+    @include mixins.fluid-vw(top, -119);
+    @include mixins.fluid-vw(width, 45);
+    @include mixins.fluid-vw(height, 164);
   }
 
   &__track-line {
@@ -213,20 +223,23 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 // Блок 2
 // =====================================================================
 .terms-block {
-  @include mixins.fluid-vw(margin-top, 120);
+  position: relative;
+  @include mixins.fluid-vw(margin-top, 100);
+  @include mixins.fluid-vw(margin-left, -1);
+  @include mixins.fluid-vw(margin-right, -99);
 
   &__row {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     @include mixins.fluid-vw(gap, 40);
-    @include mixins.fluid-vw(margin-top, 32);
+    @include mixins.fluid-vw(padding-top, 47);
   }
 
   // ===== Левая колонка =====
   &__content {
     flex-shrink: 0;
-    @include mixins.fluid-vw(width, 400);
+    @include mixins.fluid-vw(width, 440);
   }
 
   &__title {
@@ -234,7 +247,7 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &__text {
-    color: variables.$color-white-70;
+    color: $b2b-text;
     @include mixins.fluid-vw(margin-top, 16);
   }
 
@@ -245,6 +258,7 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   // ===== Правая часть: 271 + 248 + 6 + 165 = 690 =====
   &__visual {
+    @include mixins.fluid-vw(height, 274);
     display: flex;
     align-items: center;
     flex-shrink: 0;
@@ -252,11 +266,13 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   // --- Invoice ---
   &__invoice {
+    position: relative;
+    z-index: 1;
     flex-shrink: 0;
     background: variables.$color-white;
     color: variables.$color-black;
-    @include mixins.fluid-vw(width, 271);
-    @include mixins.fluid-vw(padding-bottom, 12);
+    @include mixins.fluid-vw(width, 270);
+    @include mixins.fluid-vw(padding-bottom, 9);
     @include mixins.fluid-vw(border-radius, variables.$border-radius);
   }
 
@@ -265,8 +281,8 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid variables.$color-black-10;
-    @include mixins.fluid-vw(padding-top, 18);
-    @include mixins.fluid-vw(padding-bottom, 18);
+    @include mixins.fluid-vw(padding-top, 16);
+    @include mixins.fluid-vw(padding-bottom, 15);
     @include mixins.fluid-vw(padding-left, 20);
     @include mixins.fluid-vw(padding-right, 20);
   }
@@ -274,7 +290,7 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   &__invoice-title {
     font-weight: 600;
     @include mixins.fluid-vw(font-size, 20);
-    @include mixins.fluid-vw(line-height, 22);
+    @include mixins.fluid-vw(line-height, 26);
   }
 
   &__invoice-number {
@@ -284,11 +300,11 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   &__invoice-body {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr 28%;
     @include mixins.fluid-vw(column-gap, 16);
-    @include mixins.fluid-vw(row-gap, 30);
-    @include mixins.fluid-vw(padding-top, 26);
-    @include mixins.fluid-vw(padding-bottom, 26);
+    @include mixins.fluid-vw(row-gap, 25);
+    @include mixins.fluid-vw(padding-top, 23);
+    @include mixins.fluid-vw(padding-bottom, 32);
     @include mixins.fluid-vw(padding-left, 20);
     @include mixins.fluid-vw(padding-right, 20);
   }
@@ -296,7 +312,9 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   &__invoice-row {
     display: flex;
     flex-direction: column;
-    @include mixins.fluid-vw(gap, 6);
+    .terms-block__label {
+      @include mixins.fluid-vw(font-size, 13);
+    }
   }
 
   &__invoice-btn {
@@ -322,13 +340,16 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     text-transform: uppercase;
     color: variables.$color-black-70;
     @include mixins.fluid-vw(font-size, 12);
-    @include mixins.fluid-vw(line-height, 14);
+    @include mixins.fluid-vw(line-height, 24);
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 
   &__value {
+    letter-spacing: -0.01em;
     font-weight: 600;
     @include mixins.fluid-vw(font-size, 14);
-    @include mixins.fluid-vw(line-height, 16);
+    @include mixins.fluid-vw(line-height, 18);
   }
 
   // --- Линии + логотип ---
@@ -336,7 +357,9 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   &__connector {
     position: relative;
     flex-shrink: 0;
-    @include mixins.fluid-vw(width, 248);
+    @include mixins.fluid-vw(width, 260);
+    @include mixins.fluid-vw(margin-left, -13);
+    @include mixins.fluid-vw(top, 5);
   }
 
   &__lines {
@@ -372,7 +395,7 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   &__logo-wrap {
     position: absolute;
     top: 49.1%; // 79.56 / 162 — уровень ствола
-    left: 44%;
+    left: 47.7%;
     transform: translate(-50%, -50%);
     @include mixins.fluid-vw(width, 80);
     @include mixins.fluid-vw(height, 80);
@@ -382,32 +405,29 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     display: block;
     width: 100%;
     height: 100%;
-    background: variables.$green-gradient-1;
+    background: $b2b-gradient;
     @include mixins.fluid-vw(border-radius, 14);
   }
 
   // --- Карточки справа ---
-  // расстояние между центрами карточек = 82 + 70 = 152 = расстояние между концами веток
+  // Шаг между карточками совпадает с расстоянием между концами веток.
   &__results {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    @include mixins.fluid-vw(gap, 70);
-    @include mixins.fluid-vw(margin-left, 6);
+    @include mixins.fluid-vw(gap, 46);
+    @include mixins.fluid-vw(margin-left, 15);
   }
 
   &__result {
     position: relative;
   }
 
-  // подпись не влияет на высоту, чтобы карточки ровно встали на концы линий
   &__result-caption {
-    position: absolute;
-    bottom: 100%;
-    left: 0;
+    @include mixins.fluid-vw(font-size, 18);
     white-space: nowrap;
-    color: variables.$color-white-70;
-    @include mixins.fluid-vw(margin-bottom, 12);
+    color: $b2b-text;
+    @include mixins.fluid-vw(margin-bottom, 6);
   }
 
   &__result-card {
@@ -417,11 +437,10 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     justify-content: center;
     background: variables.$color-white;
     @include mixins.fluid-vw(width, 165);
-    @include mixins.fluid-vw(height, 82);
-    @include mixins.fluid-vw(gap, 4);
+    @include mixins.fluid-vw(height, 78);
     @include mixins.fluid-vw(padding-left, 18);
     @include mixins.fluid-vw(padding-right, 16);
-    @include mixins.fluid-vw(border-radius, 6);
+    @include mixins.fluid-vw(border-radius, 8);
   }
 
   &__result-value {
@@ -458,19 +477,26 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 // Блок 3
 // =====================================================================
 .flexible-terms {
-  @include mixins.fluid-vw(margin-top, 120);
+  position: relative;
+  @include mixins.fluid-vw(margin-top, 286);
+  @include mixins.fluid-vw(margin-left, 9);
+  @include mixins.fluid-vw(margin-right, 26);
+
+  .b2b-checkout__track {
+    @include mixins.fluid-vw(height, 191);
+  }
 
   &__row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     @include mixins.fluid-vw(gap, 40);
-    @include mixins.fluid-vw(margin-top, 32);
   }
 
   &__content {
     flex: 0 1 auto;
-    @include mixins.fluid-vw(max-width, 560);
+    @include mixins.fluid-vw(padding-top, 65);
+    @include mixins.fluid-vw(max-width, 577);
   }
 
   &__title {
@@ -478,8 +504,8 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &__text {
-    color: variables.$color-white-70;
-    @include mixins.fluid-vw(margin-top, 20);
+    color: $b2b-text;
+    @include mixins.fluid-vw(margin-top, 16);
 
     b {
       color: variables.$color-white;
@@ -493,28 +519,26 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     list-style: none;
     padding: 0;
     margin: 0;
-    @include mixins.fluid-vw(margin-top, 40);
+    @include mixins.fluid-vw(margin-top, 16);
   }
 
   &__stat {
-    &:nth-child(1) { @include mixins.fluid-vw(width, 214); }
+    &:nth-child(1) { @include mixins.fluid-vw(width, 215); }
     &:nth-child(2) { @include mixins.fluid-vw(width, 189); }
     &:nth-child(3) { flex: 1; }
   }
 
   &__stat-value {
     display: block;
-    font-weight: 500;
-    line-height: 1;
+    @include mixins.fluid-vw(line-height, 42);
     color: variables.$color-green;
-    @include mixins.fluid-vw(font-size, 44);
   }
 
   &__stat-label {
-    color: variables.$color-white-70;
-    @include mixins.fluid-vw(margin-top, 16);
-    @include mixins.fluid-vw(max-width, 180);
-    @include mixins.fluid-vw(line-height, 22);
+    color: $b2b-text;
+    @include mixins.fluid-vw(margin-top, 12);
+    @include mixins.fluid-vw(max-width, 179);
+    @include mixins.fluid-vw(line-height, 26);
   }
 
   // --- Правая часть ---
@@ -522,40 +546,36 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    @include mixins.fluid-vw(width, 304);
-    @include mixins.fluid-vw(margin-right, 30);
+    @include mixins.fluid-vw(width, 305);
   }
 
   &__pill {
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    border: 2px solid transparent;
+    @include mixins.fluid-vw(height, 48);
     border-radius: 999px;
     background: variables.$color-white;
     color: variables.$color-black;
-    @include mixins.fluid-vw(gap, 14);
-    @include mixins.fluid-vw(padding-top, 10);
-    @include mixins.fluid-vw(padding-bottom, 10);
-    @include mixins.fluid-vw(padding-left, 18);
-    @include mixins.fluid-vw(padding-right, 18);
+    @include mixins.fluid-vw(gap, 25);
+    @include mixins.fluid-vw(padding-inline, 20);
 
     .p4 {
       font-weight: 600;
     }
 
     & + & {
-      @include mixins.fluid-vw(margin-top, 12);
+      @include mixins.fluid-vw(margin-top, 13);
     }
 
     &--active {
-      border-color: variables.$color-green;
+      box-shadow: inset 0 0 0 2px variables.$color-green;
     }
   }
 
   &__pill-check {
     flex-shrink: 0;
-    @include mixins.fluid-vw(width, 26);
+    @include mixins.fluid-vw(width, 28);
   }
 
   // --- Карточка с графиком ---
@@ -563,10 +583,10 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
     box-sizing: border-box;
     background: variables.$color-white;
-    @include mixins.fluid-vw(width, 231);
-    @include mixins.fluid-vw(margin-top, 40);
+    @include mixins.fluid-vw(width, 232);
+    @include mixins.fluid-vw(margin-top, 39);
     @include mixins.fluid-vw(margin-left, 36);
-    @include mixins.fluid-vw(padding, 4);
+    @include mixins.fluid-vw(height, 212);
     @include mixins.fluid-vw(border-radius, variables.$border-radius);
   }
 
@@ -600,16 +620,17 @@ $b2b-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
     align-items: center;
     border-radius: 999px;
-    background: variables.$green-gradient-1;
+    background: $b2b-gradient;
     color: variables.$color-green-25;
     @include mixins.fluid-vw(gap, 10);
-    @include mixins.fluid-vw(width, 286);
-    @include mixins.fluid-vw(margin-top, 40);
+    @include mixins.fluid-vw(width, 287);
+    @include mixins.fluid-vw(height, 48);
+    @include mixins.fluid-vw(margin-top, 39);
     @include mixins.fluid-vw(margin-left, 8);
     @include mixins.fluid-vw(padding-top, 8);
     @include mixins.fluid-vw(padding-bottom, 8);
-    @include mixins.fluid-vw(padding-left, 16);
-    @include mixins.fluid-vw(padding-right, 8);
+    @include mixins.fluid-vw(padding-left, 10);
+    @include mixins.fluid-vw(padding-right, 10);
 
     .p4 {
       font-weight: 600;

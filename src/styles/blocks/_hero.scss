@@ -5,13 +5,58 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-evenly;
-  min-height: calc(100vh - #{mixins.fluid-value-vw(88)});
-  @include mixins.fluid-vw(padding-block, 40);
-  @include mixins.fluid-vw(row-gap, 56);
+  @include mixins.fluid-vw(padding-top, 96);
+  @include mixins.fluid-vw(padding-bottom, 131);
+  @include mixins.fluid-vw(row-gap, 45);
 
   &__layout {
-    background: url("/src/images/background.webp") no-repeat center / cover;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: variables.$color-dark;
+
+    .button {
+      font-family: 'NeueAugenblick', sans-serif;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .button:not(.button--transparent) {
+      background: variables.$landing-gradient;
+    }
+
+    .header__buttons .button {
+      @include mixins.fluid-vw(width, 130);
+      padding: 0;
+
+      &--transparent {
+        @include mixins.fluid-vw(width, 85);
+      }
+    }
+
+    .header__menu-link {
+      @include mixins.fluid-vw(column-gap, 10);
+      @include mixins.fluid-vw(padding-inline, 12.7);
+    }
+
+    .header__menu-text {
+      @include mixins.roll-text(24);
+      @include mixins.fluid-vw(font-size, 14);
+    }
+  }
+
+  // Кадр Figma 1440 × 869. Оригинал Simon обрезается по границам секции.
+  &__video {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    @include mixins.fluid-vw(top, -195);
+    @include mixins.fluid-vw(width, 1998);
+    @include mixins.fluid-vw(height, 1206);
+    max-width: none;
+    object-fit: cover;
+    opacity: 0.4;
+    pointer-events: none;
   }
 
   // ---------- Title + form ----------
@@ -19,15 +64,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    @include mixins.fluid-vw(row-gap, 40);
+    @include mixins.fluid-vw(row-gap, 45);
   }
 
   &__title {
-    @include mixins.fluid-vw(font-size, 64);
-    @include mixins.fluid-vw(line-height, 68);
-    @include mixins.fluid-vw(letter-spacing, -1.28);
+    @include mixins.fluid-vw(font-size, 60);
+    @include mixins.fluid-vw(line-height, 66);
     text-align: center;
-    color: variables.$color-white;
+    color: #FCFCFC;
   }
 
   &__title-accent {
@@ -45,9 +89,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    @include mixins.fluid-vw(width, 466);
+    @include mixins.fluid-vw(width, 476);
     @include mixins.fluid-vw(height, 60);
-    @include mixins.fluid-vw(padding, 6);
+    padding: mixins.fluid-value-vw(6) mixins.fluid-value-vw(5);
     @include mixins.fluid-vw(border-radius, variables.$border-radius);
 
     // Градиентная рамка
@@ -82,10 +126,11 @@
   }
 
   &__input {
+    scroll-margin-top: 40vh;
     flex: 1;
     min-width: 0;
     height: 100%;
-    @include mixins.fluid-vw(padding-inline, 14);
+    @include mixins.fluid-vw(padding-inline, 10);
     background: transparent;
     color: variables.$color-white;
 
@@ -97,7 +142,7 @@
   &__submit {
     flex-shrink: 0;
     @include mixins.fluid-vw(height, 48);
-    @include mixins.fluid-vw(min-width, 155);
+    @include mixins.fluid-vw(width, 160);
   }
 
   // ---------- Features ----------
@@ -112,7 +157,7 @@
     @include mixins.fluid-vw(padding-block, 20);
     @include mixins.fluid-vw(padding-inline, 40);
     list-style: none;
-    background: #191B21;
+    background: linear-gradient(90deg, #191B21, #191C21);
     @include mixins.fluid-vw(border-radius, 12);
     box-shadow: 0 9px 30px rgba(0, 0, 0, 0.1);
   }
@@ -123,14 +168,18 @@
     align-items: flex-start;
     @include mixins.fluid-vw(width, 236);
     @include mixins.fluid-vw(row-gap, 9);
+
+    &:nth-child(2) {
+      @include mixins.fluid-vw(row-gap, 6);
+    }
   }
 
   &__feature-text {
     font-family: 'NeueAugenblick', sans-serif;
     font-weight: 700;
     @include mixins.fluid-vw(font-size, 20);
-    @include mixins.fluid-vw(line-height, 24);
-    color: #E2E2E3;
+    @include mixins.fluid-vw(line-height, 25.49);
+    color: #E2E3E3;
     text-align: left;
   }
 
@@ -147,40 +196,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-    }
-  }
-
-  // ---------- Divider ----------
-  &__divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    @include mixins.fluid-vw(column-gap, 100);
-  }
-
-  &__divider-text {
-    margin: 0;
-    @include mixins.fluid-vw(font-size, 30);
-    white-space: nowrap;
-    background: variables.$orange-gradient-1;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-
-  &__divider-line {
-    display: block;
-    @include mixins.fluid-vw(width, 284);
-    height: 1px;
-
-    &--left {
-      background: linear-gradient(90deg, transparent 0%, variables.$color-white 100%);
-    }
-
-    &--right {
-      background: linear-gradient(90deg, variables.$color-white 0%, transparent 100%);
     }
   }
 }

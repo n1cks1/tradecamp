@@ -41,6 +41,12 @@ function initMarquee(root) {
         buildId = 0;
         track.querySelectorAll('[data-clone]').forEach((node) => node.remove());
 
+        if (reducedMotion.matches) {
+            track.style.transform = '';
+            return;
+        }
+
+        root.scrollLeft = 0;
         groupWidth = group.getBoundingClientRect().width;
         if (!groupWidth) return;
 
@@ -101,7 +107,10 @@ function initMarquee(root) {
     new ResizeObserver(scheduleBuild).observe(root);
     new ResizeObserver(scheduleBuild).observe(group);
 
-    reducedMotion.addEventListener('change', () => (reducedMotion.matches ? stop() : start()));
+    reducedMotion.addEventListener('change', () => {
+        build();
+        reducedMotion.matches ? stop() : start();
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
     if (document.fonts) document.fonts.ready.then(scheduleBuild);
 
@@ -109,6 +118,7 @@ function initMarquee(root) {
 }
 
 function initOverlap(root, next) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const RANGE = 0.8; // за какую долю высоты окна секция полностью накрывает карусель
 
     let start = 0;
@@ -117,10 +127,6 @@ function initOverlap(root, next) {
     let ticking = false;
 
     function measure() {
-        next.style.transform = '';
-        next.style.marginBottom = '';
-
-        const baseMargin = parseFloat(getComputedStyle(next).marginBottom) || 0;
         const rootTop = root.getBoundingClientRect().top + window.scrollY;
         const nextRect = next.getBoundingClientRect();
         const nextTop = nextRect.top + window.scrollY;
@@ -131,20 +137,15 @@ function initOverlap(root, next) {
         // старт: верх секции показался у нижнего края окна
         start = Math.max(0, nextTop - window.innerHeight);
 
-        // наезд заканчивается раньше, чем покажется низ секции, —
-        // иначе было бы видно, как под неё заезжает следующий блок
-        range = Math.max(1, Math.min(window.innerHeight * RANGE, nextRect.height - shift));
-
-        // убираем пустое место под секцией после её подъёма
-        next.style.marginBottom = `${baseMargin - shift}px`;
-
+        range = Math.max(1, window.innerHeight * RANGE);
         update();
     }
 
     function update() {
         ticking = false;
-        const progress = Math.min(1, Math.max(0, (window.scrollY - start) / range));
-        next.style.transform = progress ? `translate3d(0, ${-shift * progress}px, 0)` : '';
+        const progress = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, (window.scrollY - start) / range));
+        // Сдвигаем только верхнюю границу, не меняя высоту документа при прокрутке.
+        next.style.setProperty('--overlap', `${shift * progress}px`);
     }
 
     function onScroll() {
@@ -155,6 +156,7 @@ function initOverlap(root, next) {
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    reducedMotion.addEventListener('change', update);
     window.addEventListener('resize', measure);
     window.addEventListener('load', measure);
     if (document.fonts) document.fonts.ready.then(measure);

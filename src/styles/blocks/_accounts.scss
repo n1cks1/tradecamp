@@ -15,12 +15,10 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
   position: relative;
   z-index: 1;
   overflow: hidden;
-  background-color: #FAFAFA;
-  font-family: "NeueAugenblick", sans-serif;
-  color: #1D222A;
-  @include mixins.fluid-vw(padding-inline, 60);
-  @include mixins.fluid-vw(padding-top, 89);
-  @include mixins.fluid-vw(padding-bottom, 42);
+  color: variables.$color-black;
+  @include mixins.fluid-vw(padding-inline, 50);
+  @include mixins.fluid-vw(padding-top, 100);
+  @include mixins.fluid-vw(padding-bottom, 60);
 
   // каждый элемент выезжает снизу сам, когда доходит до экрана.
   // элементы прячутся только когда JS готов (класс ставит accounts.js),
@@ -81,22 +79,15 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     }
   }
 
-  // фон с линиями: растягивается на всю секцию
   &__bg {
     position: absolute;
-    inset: 0;
-    z-index: 0;
+    left: 0;
+    @include mixins.fluid-vw(top, 32);
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
     pointer-events: none;
     user-select: none;
   }
 
-  // ───────── верхняя часть: две колонки ─────────
-  // 60 + 552 + 690 + 60 = 1362 → остаток уходит в промежуток,
-  // раньше сумма была 1470 и правая часть вылезала за 1440
   &__main {
     position: relative;
     z-index: 1;
@@ -114,26 +105,26 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     display: flex;
     flex-direction: column;
     @include mixins.fluid-vw(width, 552);
-    @include mixins.fluid-vw(margin-top, 46);
+    @include mixins.fluid-vw(margin-top, 26);
   }
 
   &__head {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    @include mixins.fluid-vw(gap, 16);
+    @include mixins.fluid-vw(gap, 20);
   }
 
   &__title {
     margin: 0;
-    @include mixins.fluid-vw(max-width, 480);
+    letter-spacing: -0.01em;
   }
 
   // плашка: кружок с иконкой + отдельная пилюля
   &__label {
     display: flex;
     align-items: center;
-    @include mixins.fluid-vw(gap, 4);
+    @include mixins.fluid-vw(gap, 3);
 
     &-icon {
       display: block;
@@ -141,7 +132,7 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
       box-sizing: border-box;
       object-fit: contain;
       border-radius: 50%;
-      background-color: #FCE8D4;
+      background-color: rgba(244, 197, 159, 0.16);
       @include mixins.fluid-vw(width, 45);
       @include mixins.fluid-vw(height, 45);
       @include mixins.fluid-vw(padding, 10);
@@ -150,27 +141,26 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     &-pill {
       display: flex;
       align-items: center;
-      background-color: #FAF0E6;
+      background-color: #FBF3ED;
       border-radius: 999px;
       @include mixins.fluid-vw(height, 45);
       @include mixins.fluid-vw(padding-inline, 20);
-      @include mixins.fluid-vw(gap, 15);
-    }
-
-    &-brand,
-    &-name {
-      line-height: 1.2;
-      @include mixins.fluid-vw(font-size, 20);
+      @include mixins.fluid-vw(gap, 14);
     }
 
     &-brand {
+      color: #152122;
       font-weight: 600;
+      letter-spacing: -0.02em;
+      @include mixins.fluid-vw(font-size, 20);
+      @include mixins.fluid-vw(line-height, 26);
     }
 
     &-name {
       font-weight: 400;
-      border-left: 1px solid #1D222A; // линия только по высоте текста
-      @include mixins.fluid-vw(padding-left, 15);
+      color: #152122;
+      border-left: 1px solid currentColor;
+      @include mixins.fluid-vw(padding-left, 13);
     }
   }
 
@@ -181,7 +171,7 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     padding: 0;
     display: flex;
     flex-direction: column;
-    @include mixins.fluid-vw(margin-top, 45);
+    @include mixins.fluid-vw(margin-top, 32);
     @include mixins.fluid-vw(gap, 25);
   }
 
@@ -201,6 +191,7 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
 
     &-text {
       color: variables.$color-black-70;
+      letter-spacing: -0.006em;
     }
   }
 
@@ -210,25 +201,25 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     position: relative;
     z-index: 1;
     flex-shrink: 0;
-    @include mixins.fluid-vw(width, 690);  // = правый край меню (525 + 165)
-    @include mixins.fluid-vw(height, 640); // = низ плашки (536 + 91) + запас
+    @include mixins.fluid-vw(width, 716);
+    @include mixins.fluid-vw(height, 566);
   }
 
   &__card {
     position: absolute;
     display: block;
     height: auto;
-    @include mixins.fluid-vw(left, 42);
-    @include mixins.fluid-vw(top, 61);
-    @include mixins.fluid-vw(width, 323);
+    @include mixins.fluid-vw(left, -39);
+    @include mixins.fluid-vw(top, -6);
+    @include mixins.fluid-vw(width, 480);
   }
 
   &__panel {
     position: absolute;
     display: block;
     height: auto;
-    @include mixins.fluid-vw(left, 193);
-    @include mixins.fluid-vw(top, 136);
+    @include mixins.fluid-vw(left, 192);
+    @include mixins.fluid-vw(top, 73);
     @include mixins.fluid-vw(width, 395);
   }
 
@@ -237,9 +228,9 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     z-index: 1;
     display: block;
     height: auto;
-    @include mixins.fluid-vw(left, 525);
-    @include mixins.fluid-vw(top, 310);
-    @include mixins.fluid-vw(width, 165);
+    @include mixins.fluid-vw(left, 511);
+    @include mixins.fluid-vw(top, 237);
+    @include mixins.fluid-vw(width, 245);
   }
 
   // оранжевая плашка
@@ -247,18 +238,20 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     position: absolute;
     z-index: 3;
     box-sizing: border-box;
-    background: linear-gradient(90deg, #EDB285 0%, #F0B887 100%); // сверить градиент в Figma
+    background: variables.$orange-gradient-4;
     @include mixins.fluid-vw(left, 0);
-    @include mixins.fluid-vw(top, 536);
-    @include mixins.fluid-vw(width, 358);
+    @include mixins.fluid-vw(top, 475);
+    @include mixins.fluid-vw(width, 357);
     @include mixins.fluid-vw(min-height, 91);
-    @include mixins.fluid-vw(padding-block, 25);
+    @include mixins.fluid-vw(padding-block, 24.5);
     @include mixins.fluid-vw(padding-inline, 29);
     @include mixins.fluid-vw(border-radius, 8);
 
     &-text {
       margin: 0;
-      line-height: 1.3;
+      font-family: Inter, Arial, sans-serif;
+      @include mixins.fluid-vw(line-height, 21);
+      @include mixins.fluid-vw(max-width, 281);
       font-weight: 400;
       color: #1D222A;
       @include mixins.fluid-vw(font-size, 16);
@@ -310,7 +303,7 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     }
   }
 
-  // белый тултип: позиция над плашкой, как в макете (left 153, над top 536)
+  // Подсказка над плашкой
   &__tooltip {
     position: absolute;
     z-index: 2;
@@ -318,11 +311,11 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
     background: #FFFFFF;
     text-align: center;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-    bottom: calc(100% + #{mixins.fluid-value-vw(12)});
+    bottom: calc(100% + #{mixins.fluid-value-vw(8)});
     @include mixins.fluid-vw(left, 153);
-    @include mixins.fluid-vw(width, 313);
-    @include mixins.fluid-vw(padding-block, 12);
-    @include mixins.fluid-vw(padding-inline, 20);
+    @include mixins.fluid-vw(width, 314);
+    @include mixins.fluid-vw(padding-block, 12.5);
+    @include mixins.fluid-vw(padding-inline, 16.5);
     @include mixins.fluid-vw(border-radius, 8);
 
     // скрыт по умолчанию
@@ -349,12 +342,11 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
 
     &-text {
       // в глобальном .p4 line-height = font-size, для 4 строк слишком плотно
-      @include mixins.fluid-vw(line-height, 22);
+      @include mixins.fluid-vw(line-height, 20);
     }
   }
 
-  &__note-hint:hover + &__tooltip,
-  &__note-hint:focus-visible + &__tooltip,
+  &__note-hint:not([data-dismissed]):is(:hover, :focus-visible) + &__tooltip,
   &__note-hint[aria-expanded='true'] + &__tooltip {
     opacity: 1;
     visibility: visible;
@@ -369,14 +361,13 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
   &__currencies {
     position: relative;
     z-index: 1;
-    @include mixins.fluid-vw(margin-top, 200); // сверить расстояние в Figma
+    @include mixins.fluid-vw(margin-top, 230);
 
     &-title {
       margin: 0;
       text-align: center;
-      font-weight: 500;
-      line-height: 1.17;
-      @include mixins.fluid-vw(font-size, 36); // сверить размер в Figma
+      @include mixins.fluid-vw(line-height, 42);
+      @include mixins.fluid-vw(font-size, 35);
     }
 
     &-list {
@@ -385,8 +376,8 @@ $spread-shift: 18; // px в макете 1440, на сколько разъез�
       padding: 0;
       display: grid;
       grid-template-columns: repeat(10, 1fr);
-      @include mixins.fluid-vw(gap, 9);
-      @include mixins.fluid-vw(margin-top, 57);
+      @include mixins.fluid-vw(gap, 10);
+      @include mixins.fluid-vw(margin-top, 60);
     }
   }
 

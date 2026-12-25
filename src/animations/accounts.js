@@ -10,7 +10,7 @@
     const items = section.querySelectorAll('[data-reveal]');
     section.classList.add('reveal-ready');
 
-    if (!('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
         items.forEach((el) => el.classList.add('is-visible'));
     } else {
         const observer = new IntersectionObserver(
@@ -38,14 +38,24 @@
     const hint = section.querySelector('.accounts__note-hint');
     if (!hint) return;
 
-    const setOpen = (open) => hint.setAttribute('aria-expanded', String(open));
+    const setOpen = (open) => {
+        hint.setAttribute('aria-expanded', String(open));
+        // Escape и повторное нажатие закрывают подсказку даже при фокусе или hover.
+        hint.toggleAttribute('data-dismissed', !open);
+    };
+
+    const reset = () => hint.removeAttribute('data-dismissed');
+    hint.addEventListener('pointerenter', reset);
+    hint.addEventListener('focus', reset);
 
     hint.addEventListener('click', (e) => {
         e.stopPropagation();
         setOpen(hint.getAttribute('aria-expanded') !== 'true');
     });
 
-    document.addEventListener('click', () => setOpen(false));
+    document.addEventListener('click', () => {
+        if (hint.getAttribute('aria-expanded') === 'true') setOpen(false);
+    });
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') setOpen(false);

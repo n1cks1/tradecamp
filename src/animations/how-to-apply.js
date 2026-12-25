@@ -2,7 +2,7 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
-    const items = document.querySelectorAll('[data-reveal]');
+    const items = document.querySelectorAll('.how-to-apply [data-reveal]');
     if (!items.length) return;
 
     if (!('IntersectionObserver' in window)) {

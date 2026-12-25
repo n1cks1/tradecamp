@@ -11,12 +11,11 @@
 @use 'blocks/ecosystem';
 @use 'blocks/accounts';
 @use 'blocks/processing';
-@use 'blocks/payments';
-@use 'blocks/phone';
 @use 'blocks/b2b-checkout';
 @use 'blocks/cashflow';
 @use 'blocks/how-to-apply';
 @use 'blocks/cashback-reviews';
+@use 'blocks/expense-cards';
 @use 'blocks/client-profile';
 @use 'blocks/cta';
 @use 'blocks/footer';
@@ -27,3 +26,4 @@
 @use 'blocks/adventage';
 @use 'blocks/success';
 @use 'blocks/footer__cashflow';
+@use 'blocks/landing-responsive';

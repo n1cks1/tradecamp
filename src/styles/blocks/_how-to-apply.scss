@@ -43,8 +43,8 @@ $how-to-apply-ease: cubic-bezier(0.22, 1, 0.36, 1);
     list-style: none;
     margin: 0 auto;
     padding: 0;
-    @include mixins.fluid-vw(max-width, 1240);
-    @include mixins.fluid-vw(column-gap, 40);
+    @include mixins.fluid-vw(max-width, 1340);
+    @include mixins.fluid-vw(column-gap, 20);
     @include mixins.fluid-vw(margin-top, 110);
   }
 
@@ -91,7 +91,7 @@ $how-to-apply-ease: cubic-bezier(0.22, 1, 0.36, 1);
     font-family: variables.$font-family-base;
     font-weight: 400;
     text-wrap: pretty;
-    @include mixins.fluid-vw(max-width, 290);
+    @include mixins.fluid-vw(max-width, 320);
     @include mixins.fluid-vw(font-size, 18);
     @include mixins.fluid-vw(line-height, 28);
     color: color.change(variables.$color-white, $alpha: 0.7);
@@ -104,12 +104,13 @@ $how-to-apply-ease: cubic-bezier(0.22, 1, 0.36, 1);
     margin-left: auto;
     margin-right: auto;
     @include mixins.fluid-vw(row-gap, 50);
-    @include mixins.fluid-vw(margin-top, 90);
+    @include mixins.fluid-vw(margin-top, 60);
     @include mixins.fluid-vw(max-width, 530);
   }
 
   &__btn {
     display: inline-flex;
+    border: none;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;

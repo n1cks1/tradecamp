@@ -1,7 +1,7 @@
 @use '../variables';
 @use '../mixins';
 
-.footer {
+.cashflow-top ~ main .footer {
   position: relative;
   z-index: 1;
   box-sizing: border-box;

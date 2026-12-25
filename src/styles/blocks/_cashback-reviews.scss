@@ -1,3 +1,4 @@
+@use 'sass:math';
 @use '../variables';
 @use '../mixins';
 
@@ -28,10 +29,10 @@ $icon-shadow-bottom: 44;
 
 // $x, $y, $w, $h — координаты и размер подложки иконки в карточке (из Figma)
 @mixin cashback-icon($x, $y, $w, $h) {
-  @include mixins.fluid-vw(left, $x - $icon-shadow-left);
-  @include mixins.fluid-vw(top, $y - $icon-shadow-top);
-  @include mixins.fluid-vw(width, $w + $icon-shadow-left + $icon-shadow-right);
-  @include mixins.fluid-vw(height, $h + $icon-shadow-top + $icon-shadow-bottom);
+  left: math.percentage(math.div($x - $icon-shadow-left, 431));
+  top: math.percentage(math.div($y - $icon-shadow-top, 240));
+  width: math.percentage(math.div($w + $icon-shadow-left + $icon-shadow-right, 431));
+  height: math.percentage(math.div($h + $icon-shadow-top + $icon-shadow-bottom, 240));
 }
 
 @mixin text-16($weight: 400) {
@@ -141,8 +142,9 @@ $icon-shadow-bottom: 44;
   // Cashbacks
   // =====================================================
   &__icons {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    aspect-ratio: 431 / 240;
+    margin-inline: auto;
     pointer-events: none;
   }
 
@@ -172,7 +174,9 @@ $icon-shadow-bottom: 44;
     @include mixins.fluid-vw(margin-top, 24);
     @include mixins.fluid-vw(max-width, 335);
     font-weight: 500;
-    letter-spacing: -0.2px;
+    @include mixins.fluid-vw(font-size, 20);
+    @include mixins.fluid-vw(line-height, 28);
+    letter-spacing: -0.01em;
 
     strong {
       font-weight: 600;
@@ -272,13 +276,15 @@ $icon-shadow-bottom: 44;
   // =====================================================
   &__yield-text {
     position: absolute;
-    @include mixins.fluid-vw(top, 85);
+    @include mixins.fluid-vw(top, 32);
     @include mixins.fluid-vw(left, 90);
     @include mixins.fluid-vw(width, 502);
   }
 
   // h4 из globals + сноска
   &__yield-title {
+    @include mixins.fluid-vw(margin-top, 38);
+
     sup {
       position: relative;
       vertical-align: top;
@@ -299,12 +305,14 @@ $icon-shadow-bottom: 44;
   }
 
   &__link {
-    display: inline-flex;
-    align-items: center;
-    @include mixins.fluid-vw(gap, 13);
-    @include mixins.fluid-vw(margin-top, 27);
-    @include text-16(600);
-    color: variables.$color-black-70;
+    display: flex;
+    @include mixins.fluid-vw(width, 370);
+    @include mixins.fluid-vw(height, 48);
+    @include mixins.fluid-vw(gap, 10);
+    @include mixins.fluid-vw(margin-top, 22);
+    background: variables.$landing-gradient-soft;
+    font-family: 'NeueAugenblick', sans-serif;
+    font-weight: 700;
 
     img {
       display: block;
@@ -328,8 +336,7 @@ $icon-shadow-bottom: 44;
     @include mixins.fluid-vw(height, 492);
     @include mixins.fluid-vw(border-radius, 16);
     overflow: hidden;
-    // папка картинок — cashback_reviews (с подчёркиванием), как в разметке
-    background: $color-peach-bg url('../images/cashback_reviews/yield-bg.svg') center / cover no-repeat;
+    background: $color-peach-bg url('/src/images/cashback_reviews/yield-bg.svg') center / cover no-repeat;
   }
 
   // ---------- мини-таблицы ----------
@@ -446,7 +453,7 @@ $icon-shadow-bottom: 44;
 
   &__security-subtitle {
     @include mixins.fluid-vw(margin-top, 12);
-    letter-spacing: -0.12px;
+    letter-spacing: -0.006em;
     color: variables.$color-black-70;
   }
 

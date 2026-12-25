@@ -1,18 +1,13 @@
-// Секция .ecosystem: блок "As mentioned on" плавно появляется, когда доходит до экрана.
-
-const ecosystemSection = document.querySelector('.ecosystem');
-
-if (ecosystemSection) {
-    const mentions = ecosystemSection.querySelector('.ecosystem__mentions');
-    if (mentions) initReveal(mentions, 'ecosystem__mentions--visible');
-}
+const mentions = document.querySelector('.ecosystem__mentions');
+if (mentions) initReveal(mentions, 'ecosystem__mentions--visible');
 
 function initReveal(element, visibleClass) {
-    if (!('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
         element.classList.add(visibleClass);
         return;
     }
 
+    element.classList.add('is-animated');
     const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         element.classList.add(visibleClass);

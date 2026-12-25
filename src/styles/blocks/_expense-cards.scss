@@ -1,0 +1,131 @@
+@use '../mixins';
+@use '../variables';
+
+.expense-cards {
+  @include mixins.fluid-vw(height, 522);
+  box-shadow: 0 4px 40px rgba(31, 41, 51, 0.12);
+  // Мягкий ореол за картами без растеризации размытия радиусом 624 px.
+  background:
+    url('/src/images/cards/lines.svg') center / cover no-repeat,
+    radial-gradient(circle at 77.1% 50.8%, #E1FEEE, #E6FEF1 19%, #F4FEF9 42%, transparent 71%),
+    white;
+
+  &__content {
+    position: relative;
+    @include mixins.fluid-vw(padding-top, 49);
+    @include mixins.fluid-vw(padding-left, 51);
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    @include mixins.fluid-vw(padding-inline, 20);
+    @include mixins.fluid-vw(height, 48);
+    @include mixins.fluid-vw(font-size, 18);
+    color: #355845;
+    background: rgba(58, 233, 140, 0.25);
+    border-radius: 999px;
+
+    strong {
+      @include mixins.fluid-vw(font-size, 20);
+      @include mixins.fluid-vw(padding-right, 12);
+      @include mixins.fluid-vw(margin-right, 12);
+      border-right: 1px solid currentColor;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  &__title {
+    @include mixins.fluid-vw(margin-top, 44);
+    @include mixins.fluid-vw(font-size, 42);
+    @include mixins.fluid-vw(line-height, 50);
+
+    span {
+      display: block;
+      width: fit-content;
+      @include mixins.fluid-vw(font-size, 48);
+      @include mixins.fluid-vw(line-height, 54);
+      @include mixins.fluid-vw(padding-bottom, 3);
+      letter-spacing: -0.01em;
+      background: linear-gradient(97deg, #5ACD90 37%, #F9F586 155%);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  &__description {
+    @include mixins.fluid-vw(margin-top, 38);
+    letter-spacing: -0.006em;
+    color: variables.$color-black-70;
+  }
+
+  &__visual {
+    position: absolute;
+    @include mixins.fluid-vw(left, 775);
+    @include mixins.fluid-vw(top, 14);
+    @include mixins.fluid-vw(width, 494);
+    aspect-ratio: 1;
+  }
+
+  &__orbit {
+    display: block;
+    color: #ABC3B6;
+    width: 100%;
+  }
+
+  &__stack {
+    position: absolute;
+    left: 22.27%;
+    top: 21.86%;
+    width: 64%;
+  }
+
+  &__service {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translate(-50%, -50%);
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 40px rgba(31, 41, 51, 0.12);
+
+    img {
+      max-width: none;
+      flex-shrink: 0;
+    }
+
+    &--google {
+      left: 16.8%;
+      top: 10.3%;
+      width: 10.85%;
+
+      img { width: 60%; }
+    }
+
+    &--fedex {
+      left: -2.33%;
+      top: 47.37%;
+      width: 12.25%;
+
+      img {
+        width: 116.7%;
+        clip-path: inset(34.2% 18.18% 38.6%);
+      }
+    }
+
+    &--facebook {
+      left: 13.77%;
+      top: 86%;
+      width: 12.15%;
+
+      img {
+        width: 26.67%;
+        aspect-ratio: 16 / 29;
+        object-fit: cover;
+      }
+    }
+  }
+}

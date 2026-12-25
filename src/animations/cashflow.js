@@ -1,19 +1,10 @@
-// Появление элементов при скролле.
-// Отслеживает [data-reveal-group] (и одиночные [data-reveal] вне групп),
-// при попадании в экран добавляет .is-visible — дальше всё делает CSS.
-
 (function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || !('IntersectionObserver' in window)) return;
 
     document.documentElement.classList.add('reveal-ready');
 
-    const targets = [
-        ...document.querySelectorAll('[data-reveal-group]'),
-        ...[...document.querySelectorAll('[data-reveal]')].filter(
-            (el) => !el.closest('[data-reveal-group]')
-        ),
-    ];
+    const targets = document.querySelectorAll('.cashflow [data-reveal-group]');
 
     const observer = new IntersectionObserver(
         (entries) => {
