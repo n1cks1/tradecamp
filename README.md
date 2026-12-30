@@ -19,6 +19,11 @@ without changing native page scrolling. Rendering follows the browser's
 refresh rate and stops after settling or leaving the viewport. Reduced
 motion, data saver and browsers without WebGL 2 retain the original WebP.
 
+Browsers with worker WebGL 2 support draw on an OffscreenCanvas in a
+dedicated worker. Only one draw is in flight at a time. Scroll events
+update the latest target while it runs. Other browsers draw the same
+scene on the main thread if WebGL 2 is available.
+
 On wide screens near 30 fps, `src/animations/coins/motion.js` shortens the
 path and scales the per-frame travel limit. It uses frame intervals, so it
 does not require access to battery information. Both paths meet at the same
