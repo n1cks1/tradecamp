@@ -40,7 +40,7 @@
     }
 
     .header__menu-text {
-      @include mixins.roll-text(24);
+      --menu-line: #{mixins.fluid-value-vw(24)};
       @include mixins.fluid-vw(font-size, 14);
     }
   }

@@ -1,11 +1,4 @@
-@use "variables";
-@use 'normalize';
-@use 'fonts';
-@use 'mixins';
-@use 'globals';
-
-@use 'blocks/button';
-@use 'blocks/header';
+@use 'base';
 @use 'blocks/hero';
 @use 'blocks/carousel';
 @use 'blocks/ecosystem';
@@ -19,11 +12,5 @@
 @use 'blocks/client-profile';
 @use 'blocks/cta';
 @use 'blocks/footer';
-@use 'blocks/cashflow-top';
-@use 'blocks/cashflow-hero';
-@use 'blocks/benefits';
-@use 'blocks/how-to-start';
-@use 'blocks/adventage';
-@use 'blocks/success';
-@use 'blocks/footer__cashflow';
 @use 'blocks/landing-responsive';
+@use 'blocks/header-responsive';

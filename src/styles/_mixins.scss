@@ -22,13 +22,13 @@
 @mixin roll-text($height) {
   display: block;
   overflow: hidden;
-  height: fluid-value-vw($height);
+  height: var(--menu-line, #{fluid-value-vw($height)});
   perspective: fluid-value-vw(240);
 
   > span {
     display: block;
     height: 100%;
-    line-height: fluid-value-vw($height);
+    line-height: var(--menu-line, #{fluid-value-vw($height)});
     color: inherit;
     white-space: nowrap;
     transform-origin: 50% 50%;
@@ -36,7 +36,7 @@
     transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
 
     &:last-child {
-      transform: rotateX(-90deg);
+      transform: translateY(0) rotateX(-90deg);
     }
   }
 }

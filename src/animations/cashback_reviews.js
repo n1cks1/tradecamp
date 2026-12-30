@@ -55,9 +55,17 @@
         let mouseX = null;
         let mouseY = null;
         let rafId = null;
+        let inView = !('IntersectionObserver' in window);
+
+        if (!inView) {
+            new IntersectionObserver(([entry]) => {
+                inView = entry.isIntersecting;
+                if (inView) updateTargets();
+            }).observe(zone);
+        }
 
         function updateTargets() {
-            if (mouseX === null) return;
+            if (!inView || mouseX === null) return;
 
             const rect = zone.getBoundingClientRect();
             const insideByY = mouseY >= rect.top && mouseY <= rect.bottom;

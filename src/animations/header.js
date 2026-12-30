@@ -1,11 +1,10 @@
-const header = document.querySelector('.hero__layout .header');
+const header = document.querySelector('.header');
 const toggle = header.querySelector('.header__menu-toggle');
 
 function setExpanded(expanded) {
     toggle.setAttribute('aria-expanded', String(expanded));
 }
 
-header.classList.add('has-menu-toggle');
 toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
 
 header.addEventListener('keydown', event => {

@@ -60,6 +60,7 @@
     const START = 0.85;
     const END = 0.4;
     let ticking = false;
+    let inView = true;
 
     const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
@@ -80,10 +81,17 @@
     };
 
     const requestUpdate = () => {
-        if (ticking) return;
+        if (!inView || ticking) return;
         ticking = true;
         requestAnimationFrame(update);
     };
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            if (inView) requestUpdate();
+        }, { rootMargin: '150px' }).observe(section);
+    }
 
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);

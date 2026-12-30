@@ -3,22 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Document</title>
-    <link rel="stylesheet" href="src/styles/styles.css">
+    <title>Cashflow | Tradecamp</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/src/fonts/NeueAugenblick-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/src/fonts/BRSonoma-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="module" src="/src/seentics.js"></script>
+    <link rel="stylesheet" href="/src/styles/cashflow.scss">
 </head>
-<body>
+<body class="page-cashflow">
 <div class="cashflow-top">
     <div class="cashflow-top__line" aria-hidden="true">
-        <img src="/src/images/cashflow__about/lines-bg.svg" alt="" decoding="async">
+        <img src="/src/images/cashflow__about/lines-bg.svg" width="1440" height="3793" alt="" decoding="async">
     </div>
     <header class="header">
 
         <div class="header__inner">
-            <a class="header__logo" href="/" aria-label="Tradecamp — на главную">
-                <img src="/src/images/tradecamp_logo.svg" alt="Tradecamp" decoding="async">
+            <a class="header__logo" href="/" aria-label="Tradecamp home">
+                <img src="/src/images/tradecamp_logo.svg" width="205" height="30" alt="Tradecamp" decoding="async">
             </a>
 
-            <nav class="header__menu" aria-label="Основное меню">
+            <button type="button" class="header__menu-toggle" data-seentics-id="menu" aria-label="Menu"
+                    aria-controls="main-navigation" aria-expanded="false">
+                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                    <path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <nav class="header__menu" id="main-navigation" aria-label="Main navigation">
                 <ul class="header__menu-list">
                     <li class="header__menu-item">
                         <a href="#" class="header__menu-link">
@@ -26,7 +36,7 @@
                                     <span>What you get</span>
                                     <span aria-hidden="true">What you get</span>
                                 </span>
-                            <img class="header__menu-arrow" src="/src/images/header__arrow-down.svg" alt="" decoding="async">
+                            <img class="header__menu-arrow" src="/src/images/header__arrow-down.svg" width="12" height="12" alt="" decoding="async">
                         </a>
                     </li>
                     <li class="header__menu-item">
@@ -75,14 +85,14 @@
                                     <span>Industries</span>
                                     <span aria-hidden="true">Industries</span>
                                 </span>
-                            <img class="header__menu-arrow" src="/src/images/header__arrow-down.svg" alt="" decoding="async">
+                            <img class="header__menu-arrow" src="/src/images/header__arrow-down.svg" width="12" height="12" alt="" decoding="async">
                         </a>
                     </li>
                 </ul>
             </nav>
 
             <div class="header__buttons">
-                <a href="#" class="button">
+                <a href="#cashflow-email" data-seentics-id="header-start" class="button">
                     Get started
                 </a>
                 <a href="#" class="button button--transparent">
@@ -113,19 +123,19 @@
         <ul class="cashflow-hero__features">
             <li class="cashflow-hero__feature">
             <span class="cashflow-hero__feature-icon">
-                <img src="src/images/cashflow__about/1.svg" alt="" decoding="async">
+                <img src="src/images/cashflow__about/1.svg" width="25" height="25" alt="" decoding="async">
             </span>
                 <span class="cashflow-hero__feature-text">Click, connect, and unlock capital</span>
             </li>
             <li class="cashflow-hero__feature">
             <span class="cashflow-hero__feature-icon">
-                <img src="src/images/cashflow__about/2.svg" alt="" decoding="async">
+                <img src="src/images/cashflow__about/2.svg" width="25" height="25" alt="" decoding="async">
             </span>
                 <span class="cashflow-hero__feature-text">One flat fee, paid over time</span>
             </li>
             <li class="cashflow-hero__feature">
             <span class="cashflow-hero__feature-icon">
-                <img src="src/images/cashflow__about/3.svg" alt="" decoding="async">
+                <img src="src/images/cashflow__about/3.svg" width="25" height="25" alt="" decoding="async">
             </span>
                 <span class="cashflow-hero__feature-text">Automatic payments that flex with sales</span>
             </li>
@@ -149,30 +159,30 @@
                     <span class="cashflow-hero__chart-value">£ 24</span>
                     <span class="cashflow-hero__chart-bar cashflow-hero__chart-bar--400"></span>
                     <span class="cashflow-hero__chart-date">30 Oct.</span>
-                    <span class="cashflow-hero__chart-sales">£ 400 sales</span>
+                    <span class="cashflow-hero__chart-sales">£400 <span>sales</span></span>
                 </li>
                 <li class="cashflow-hero__chart-col">
                     <span class="cashflow-hero__chart-value">£ 12</span>
                     <span class="cashflow-hero__chart-bar cashflow-hero__chart-bar--200"></span>
                     <span class="cashflow-hero__chart-date">31 Oct.</span>
-                    <span class="cashflow-hero__chart-sales">£ 200 sales</span>
+                    <span class="cashflow-hero__chart-sales">£200 <span>sales</span></span>
                 </li>
                 <li class="cashflow-hero__chart-col cashflow-hero__chart-col--empty">
                     <span class="cashflow-hero__chart-value">£ 0</span>
                     <span class="cashflow-hero__chart-date">1 Nov.</span>
-                    <span class="cashflow-hero__chart-sales">£0 sales</span>
+                    <span class="cashflow-hero__chart-sales">£0 <span>sales</span></span>
                 </li>
                 <li class="cashflow-hero__chart-col">
                     <span class="cashflow-hero__chart-value">£ 18</span>
                     <span class="cashflow-hero__chart-bar cashflow-hero__chart-bar--300"></span>
                     <span class="cashflow-hero__chart-date">2 Nov.</span>
-                    <span class="cashflow-hero__chart-sales">£300 sales</span>
+                    <span class="cashflow-hero__chart-sales">£300 <span>sales</span></span>
                 </li>
                 <li class="cashflow-hero__chart-col">
                     <span class="cashflow-hero__chart-value">£ 18</span>
                     <span class="cashflow-hero__chart-bar cashflow-hero__chart-bar--300"></span>
                     <span class="cashflow-hero__chart-date">3 Nov.</span>
-                    <span class="cashflow-hero__chart-sales">£300 sales</span>
+                    <span class="cashflow-hero__chart-sales">£300 <span>sales</span></span>
                 </li>
             </ul>
         </div>
@@ -184,9 +194,9 @@
                 <span>No need to wait 30,60 or 90 days.</span>
             </h4>
 
-            <div class="cashflow-hero__switch" role="group">
-                <button class="cashflow-hero__switch-btn is-active" type="button" data-mode="disable" aria-pressed="true">Disable</button>
-                <button class="cashflow-hero__switch-btn cashflow-hero__switch-btn--cashflow" type="button" data-mode="cashflow" aria-pressed="false">Cashflow</button>
+            <div class="cashflow-hero__switch" role="group" aria-label="Cashflow payout comparison">
+                <button class="cashflow-hero__switch-btn is-active" data-seentics-id="payout-off" type="button" data-mode="disable" aria-pressed="true">Disable</button>
+                <button class="cashflow-hero__switch-btn cashflow-hero__switch-btn--cashflow" data-seentics-id="payout-on" type="button" data-mode="cashflow" aria-pressed="false">Cashflow</button>
             </div>
 
             <!-- Без Cashflow -->
@@ -256,21 +266,21 @@
                 <li class="cashflow-benefits__stat">
                     <div class="cashflow-benefits__stat-value">
                         <span>2.8x</span>
-                        <img src="src/images/benefits/arrow_up.svg" alt="рост" loading="lazy" decoding="async">
+                        <img src="src/images/benefits/arrow_up.svg" width="17" height="17" alt="рост" loading="lazy" decoding="async">
                     </div>
                     <p class="cashflow-benefits__stat-caption">Average order value (AOV)</p>
                 </li>
                 <li class="cashflow-benefits__stat">
                     <div class="cashflow-benefits__stat-value">
                         <span>85%</span>
-                        <img src="src/images/benefits/arrow_down.svg" alt="снижение" loading="lazy" decoding="async">
+                        <img src="src/images/benefits/arrow_down.svg" width="17" height="17" alt="снижение" loading="lazy" decoding="async">
                     </div>
                     <p class="cashflow-benefits__stat-caption">Overhead costs</p>
                 </li>
                 <li class="cashflow-benefits__stat">
                     <div class="cashflow-benefits__stat-value">
                         <span>40%</span>
-                        <img src="src/images/benefits/arrow_down.svg" alt="снижение" loading="lazy" decoding="async">
+                        <img src="src/images/benefits/arrow_down.svg" width="17" height="17" alt="снижение" loading="lazy" decoding="async">
                     </div>
                     <p class="cashflow-benefits__stat-caption">Payment costs</p>
                 </li>
@@ -278,7 +288,7 @@
                     <p class="cashflow-benefits__stat-note">From 7-10 days</p>
                     <div class="cashflow-benefits__stat-value">
                         <span>20 Secs</span>
-                        <img src="src/images/benefits/arrow_down.svg" alt="снижение" loading="lazy" decoding="async">
+                        <img src="src/images/benefits/arrow_down.svg" width="17" height="17" alt="снижение" loading="lazy" decoding="async">
                     </div>
                     <p class="cashflow-benefits__stat-caption">Quote-to-cash time</p>
                 </li>
@@ -293,7 +303,7 @@
                 <li class="cashflow-benefits__feature">
                     <div class="cashflow-benefits__feature-head">
                         <span class="cashflow-benefits__feature-icon">
-                            <img src="src/images/benefits/plugin.svg" alt="" loading="lazy" decoding="async">
+                            <img src="src/images/benefits/plugin.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                         </span>
                         <span class="cashflow-benefits__feature-name">Plugged-in</span>
                     </div>
@@ -302,7 +312,7 @@
                 <li class="cashflow-benefits__feature">
                     <div class="cashflow-benefits__feature-head">
                         <span class="cashflow-benefits__feature-icon">
-                            <img src="src/images/benefits/change.svg" alt="" loading="lazy" decoding="async">
+                            <img src="src/images/benefits/change.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                         </span>
                         <span class="cashflow-benefits__feature-name">Revenue based</span>
                     </div>
@@ -311,7 +321,7 @@
                 <li class="cashflow-benefits__feature">
                     <div class="cashflow-benefits__feature-head">
                         <span class="cashflow-benefits__feature-icon">
-                            <img src="src/images/benefits/money.svg" alt="" loading="lazy" decoding="async">
+                            <img src="src/images/benefits/money.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                         </span>
                         <span class="cashflow-benefits__feature-name">1:1 funding</span>
                     </div>
@@ -359,7 +369,7 @@
             <div class="how-to-start__steps">
                 <div class="how-to-start__step how-to-start__step--date">
                     <div class="how-to-start__icon">
-                        <img src="src/images/how-to-start/electro.svg" alt="" loading="lazy" decoding="async">
+                        <img src="src/images/how-to-start/electro.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                     </div>
                     <h4 class="how-to-start__step-title">Date</h4>
                     <p class="how-to-start__step-text p3">Set up your account and sync your date</p>
@@ -367,7 +377,7 @@
 
                 <div class="how-to-start__step how-to-start__step--approval">
                     <div class="how-to-start__icon">
-                        <img src="src/images/how-to-start/verification.svg" alt="" loading="lazy" decoding="async">
+                        <img src="src/images/how-to-start/verification.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                     </div>
                     <h4 class="how-to-start__step-title">Approval</h4>
                     <p class="how-to-start__step-text p3">Get approved, receive your terms &amp; growth advice</p>
@@ -375,7 +385,7 @@
 
                 <div class="how-to-start__step how-to-start__step--funding">
                     <div class="how-to-start__icon">
-                        <img src="src/images/how-to-start/money2.svg" alt="" loading="lazy" decoding="async">
+                        <img src="src/images/how-to-start/money2.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                     </div>
                     <h4 class="how-to-start__step-title">Funding</h4>
                     <p class="how-to-start__step-text p3">Use financing</p>
@@ -396,7 +406,7 @@
                 <div class="advantages__fx-item advantages__fx-item--currencies">
                     <div class="advantages__fx-head">
                         <div class="advantages__fx-icon">
-                            <img src="src/images/adventage/playlater.svg" alt="" loading="lazy" decoding="async">
+                            <img src="src/images/adventage/playlater.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                         </div>
                         <p class="advantages__fx-title">Currencies</p>
                     </div>
@@ -409,7 +419,7 @@
                 <div class="advantages__fx-item advantages__fx-item--fees">
                     <div class="advantages__fx-head">
                         <div class="advantages__fx-icon">
-                            <img src="src/images/adventage/currency.svg" alt="" loading="lazy" decoding="async">
+                            <img src="src/images/adventage/currency.svg" width="25" height="25" alt="" loading="lazy" decoding="async">
                         </div>
                         <p class="advantages__fx-title">FX fees</p>
                     </div>
@@ -508,9 +518,9 @@
                 </div>
             </div>
 
-            <a href="#" class="advantages__btn">
+            <a href="#cashflow-email" class="advantages__btn">
                 Get started
-                <img src="src/images/adventage/arrow-right.svg" alt="" loading="lazy" decoding="async">
+                <img src="src/images/adventage/arrow-right.svg" width="7" height="11" alt="" loading="lazy" decoding="async">
             </a>
         </div>
 
@@ -558,7 +568,7 @@
         <h3 class="footer__title">Turn receivables into cash.<br>Time is money. Save both.</h3>
 
         <form class="footer__form">
-            <input class="footer__input" type="email" name="email" placeholder="Enter your work email" required />
+            <input id="cashflow-email" aria-label="Work email" autocomplete="email" class="footer__input" type="email" name="email" data-seentics-block placeholder="Enter your work email" required />
             <button class="footer__btn" type="submit">Get started</button>
         </form>
 
@@ -569,6 +579,7 @@
         </p>
     </footer>
 </main>
+<script type="module" src="src/animations/header.js"></script>
 <script type="module" src="src/animations/cashflow-switch.js"></script>
 </body>
 </html>

@@ -6,48 +6,38 @@ const carousel = document.querySelector('.carousel');
 if (carousel) {
     initMarquee(carousel);
 
-    const ecosystem = document.querySelector('.ecosystem');
-    if (ecosystem) initOverlap(carousel, ecosystem);
+    const art = document.querySelector('.ecosystem__art');
+    if (art) initOverlap(carousel, art);
 }
 
 function initMarquee(root) {
     const track = root.querySelector('.carousel__track');
     const group = track && track.querySelector('.carousel__group');
-    if (!group) return;
+    if (!group || !track.animate) return;
 
     const DESIGN_WIDTH = 1440;
     const SPEED = 50; // px/с на ширине макета, не зависит от скорости скролла
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let groupWidth = 0;
-    let offset = 0;
-    let direction = -1; // -1 влево, 1 вправо
+    let animation;
+    let direction = 'normal';
     let lastScrollY = window.scrollY;
-    let lastTime = 0;
-    let rafId = 0;
     let buildId = 0;
     let inView = false;
 
-    // держим offset в диапазоне (-groupWidth, 0] в обе стороны
-    const wrap = (x) => (groupWidth ? ((x % groupWidth) - groupWidth) % groupWidth : 0);
-    const scale = () => window.innerWidth / DESIGN_WIDTH;
-    const render = () => {
-        track.style.transform = `translate3d(${offset}px, 0, 0)`;
-    };
-
-    // клонируем группу столько раз, чтобы лента всегда перекрывала экран
+    // Let the browser run the transform between scroll events. Keep the
+    // current point in the repeated text when resizing or changing direction.
     function build() {
         buildId = 0;
+        const progress = animation?.effect.getComputedTiming().progress ?? 0;
+        animation?.cancel();
+        animation = null;
         track.querySelectorAll('[data-clone]').forEach((node) => node.remove());
-
-        if (reducedMotion.matches) {
-            track.style.transform = '';
-            return;
-        }
+        if (reducedMotion.matches) return;
 
         root.scrollLeft = 0;
-        groupWidth = group.getBoundingClientRect().width;
+        const groupWidth = group.getBoundingClientRect().width;
         if (!groupWidth) return;
 
         const copies = Math.ceil(root.clientWidth / groupWidth) + 1;
@@ -58,94 +48,87 @@ function initMarquee(root) {
             track.append(clone);
         }
 
-        offset = wrap(offset);
-        render();
+        const duration = 1000 * groupWidth / (SPEED * window.innerWidth / DESIGN_WIDTH);
+        animation = track.animate(
+            [{ transform: 'translateX(0)' }, { transform: `translateX(-${groupWidth}px)` }],
+            { duration, iterations: Infinity, direction }
+        );
+        animation.currentTime = duration * (direction === 'normal' ? progress : 1 - progress);
+        if (!inView) animation.pause();
     }
 
     function scheduleBuild() {
         if (!buildId) buildId = requestAnimationFrame(build);
     }
 
-    function tick(time) {
-        const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.1) : 0;
-        lastTime = time;
-
-        offset = wrap(offset + direction * SPEED * scale() * dt);
-
-        render();
-        rafId = requestAnimationFrame(tick);
-    }
-
-    function start() {
-        if (rafId || !inView || reducedMotion.matches) return;
-        lastTime = 0;
-        rafId = requestAnimationFrame(tick);
-    }
-
-    function stop() {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-    }
-
     function onScroll() {
         const y = window.scrollY;
-        const delta = y - lastScrollY;
+        const next = y > lastScrollY ? 'reverse' : 'normal';
+        const moved = y !== lastScrollY;
         lastScrollY = y;
-        if (!delta) return;
+        if (!moved || next === direction) return;
+        direction = next;
+        if (!animation) return;
 
-        // меняется только направление; обновляем всегда,
-        // чтобы при появлении на экране оно уже было верным
-        direction = delta > 0 ? 1 : -1;
+        const { duration, progress } = animation.effect.getComputedTiming();
+        animation.effect.updateTiming({ direction });
+        animation.currentTime = duration * (direction === 'normal' ? progress : 1 - progress);
     }
 
-    // крутим только пока карусель на экране
     new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
-        inView ? start() : stop();
+        if (inView) animation?.play();
+        else animation?.pause();
     }).observe(root);
 
-    new ResizeObserver(scheduleBuild).observe(root);
-    new ResizeObserver(scheduleBuild).observe(group);
-
-    reducedMotion.addEventListener('change', () => {
-        build();
-        reducedMotion.matches ? stop() : start();
-    });
+    const sizes = new ResizeObserver(scheduleBuild);
+    sizes.observe(root);
+    sizes.observe(group);
+    reducedMotion.addEventListener('change', scheduleBuild);
     window.addEventListener('scroll', onScroll, { passive: true });
-    if (document.fonts) document.fonts.ready.then(scheduleBuild);
-
-    build();
+    scheduleBuild();
 }
 
-function initOverlap(root, next) {
+function initOverlap(root, art) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const RANGE = 0.8; // за какую долю высоты окна секция полностью накрывает карусель
+    const nativeScroll = CSS.supports('animation-timeline: view()') &&
+        CSS.supports('animation-range: cover 0px cover 100px');
 
     let start = 0;
     let range = 1;
     let shift = 0;
+    let lastOverlap = 0;
     let ticking = false;
 
     function measure() {
-        const rootTop = root.getBoundingClientRect().top + window.scrollY;
-        const nextRect = next.getBoundingClientRect();
-        const nextTop = nextRect.top + window.scrollY;
-
-        // насколько поднять секцию, чтобы её верх дошёл до верха карусели
-        shift = nextTop - rootTop;
+        // The decorated layer moves. Measure the static parent instead.
+        const nextTop = art.parentElement.getBoundingClientRect().top + window.scrollY;
+        shift = nextTop - (root.getBoundingClientRect().top + window.scrollY);
 
         // старт: верх секции показался у нижнего края окна
         start = Math.max(0, nextTop - window.innerHeight);
 
         range = Math.max(1, window.innerHeight * RANGE);
-        update();
+        if (nativeScroll) {
+            // A tall viewport can already show the section at scrollY = 0.
+            const offset = Math.max(0, window.innerHeight - nextTop);
+            art.style.setProperty('--slide', `${shift}px`);
+            art.style.setProperty('--slide-start', `${offset}px`);
+            art.style.setProperty('--slide-end', `${offset + range}px`);
+        } else {
+            update();
+        }
     }
 
     function update() {
         ticking = false;
         const progress = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, (window.scrollY - start) / range));
         // Сдвигаем только верхнюю границу, не меняя высоту документа при прокрутке.
-        next.style.setProperty('--overlap', `${shift * progress}px`);
+        const overlap = shift * progress;
+        if (overlap === lastOverlap) return;
+        lastOverlap = overlap;
+        art.style.setProperty('--overlap', `${overlap}px`);
     }
 
     function onScroll() {
@@ -155,8 +138,10 @@ function initOverlap(root, next) {
         }
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    reducedMotion.addEventListener('change', update);
+    if (!nativeScroll) {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        reducedMotion.addEventListener('change', update);
+    }
     window.addEventListener('resize', measure);
     window.addEventListener('load', measure);
     if (document.fonts) document.fonts.ready.then(measure);

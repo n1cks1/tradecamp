@@ -5,11 +5,23 @@ import { resolve } from 'node:path'
 const tunaHosts = ['.2na.am', '.tuna.am']
 
 export default defineConfig({
+  plugins: [{
+    name: 'compact-landing-html',
+    apply: 'build',
+    transformIndexHtml(html) {
+      // Keep the newlines between inline elements. Only trim tag indentation
+      // and the standalone developer comments in the two static pages.
+      return html.replace(/^[ \t]*<!-- [^\n]*? -->[ \t]*\r?\n/gm, '')
+        .replace(/^[ \t]+(?=<)/gm, '')
+    },
+  }],
   build: {
+    // Keep repeated SVG artwork cacheable instead of duplicating it in the HTML.
+    assetsInlineLimit: 512,
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        about: resolve(__dirname, 'about.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        about: resolve(import.meta.dirname, 'about.html'),
       },
     },
   },

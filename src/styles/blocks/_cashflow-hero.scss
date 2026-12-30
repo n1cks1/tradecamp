@@ -437,6 +437,7 @@ $chart-cols: 211.5, 482.5, 739, 992.5, 1258.5;
 
   // Cashflow: три шага, «1 day» в конце
   &__step--cf-start  { @include step-layout(0, 28, 93, -2, 122); }
+  &__step--cf-start &__step-icon { background: variables.$color-green; }
   &__step--cf-middle { @include step-layout(389, 23, 87, -2, 253); }
   &__step--cf-end    { @include step-layout(926, 36, 98, 41, 180, 1); }
 

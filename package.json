@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"vite\" \"sass --watch src/styles/styles.scss src/styles/styles.css\"",
+    "test": "node --test",
+    "build:analytics": "vite build --mode analytics --outDir dist-ssr/analytics",
+    "dev": "vite",
     "dev:tunnel": "concurrently -n dev,tuna \"npm run dev\" \"tuna http 5173\"",
     "build": "vite build",
     "preview": "vite preview",

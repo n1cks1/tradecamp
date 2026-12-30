@@ -13,21 +13,30 @@
   z-index: 2;
 
   &__hero {
+    --overhang: max(60px, 6vw);
     position: relative;
     isolation: isolate;
     @include mixins.fluid-vw(height, 851);
-    // Скруглённая граница наезжает на карусель без сдвига следующих секций.
-    clip-path: inset(calc(-1 * var(--overlap, 0px)) 0 0 round #{mixins.fluid-value-vw(40)} #{mixins.fluid-value-vw(40)} 0 0);
-    background: #FCFCFC;
+    clip-path: inset(calc(-1 * var(--overhang)) 0 0);
+  }
 
-    &::before {
-      content: "";
-      position: absolute;
-      inset: calc(-1 * var(--overlap, 0px)) 0 auto;
-      z-index: -2;
-      @include mixins.fluid-vw(height, 329);
-      background: linear-gradient(180deg, rgba(153, 153, 153, 0.2), transparent), #FCFCFC;
-    }
+  // Slide the rounded background over the marquee without animating its
+  // geometry. Counter-translate the artwork so its scroll position is stable.
+  &__art {
+    --overlap: 0px;
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--overhang));
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: mixins.fluid-value-vw(40) mixins.fluid-value-vw(40) 0 0;
+    background: linear-gradient(180deg, rgba(153, 153, 153, 0.2), transparent)
+      top / 100% mixins.fluid-value-vw(329) no-repeat, #FCFCFC;
+    transform: translate3d(0, calc(-1 * var(--overlap)), 0);
+  }
+
+  &__coins, &__orbit {
+    translate: 0 var(--overlap);
   }
 
   &__coins {
@@ -40,6 +49,38 @@
     transform: rotate(22.9deg);
     transform-origin: top left;
     pointer-events: none;
+    // Soften the trailing edge of the static fallback above the logos.
+    mask-image: linear-gradient(black 67%, transparent 79%);
+  }
+
+  // The animation occupies just the visible side of the illustration.
+  // Leave room for the rounded top sliding over the marquee.
+  &__orbit {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: calc(-1 * var(--overhang));
+    width: 44%;
+    height: 100%;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  &__hero.is-orbiting &__orbit { visibility: visible; }
+  &__hero.is-orbiting &__coins { visibility: hidden; }
+
+  // Use the same scroll timeline for both transforms so the coins stay
+  // anchored even when the browser throttles main-thread callbacks.
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: cover 0px cover 100px) {
+      &__hero { view-timeline-name: --ecosystem; }
+      &__art, &__coins, &__orbit {
+        animation: ecosystem-anchor auto linear both;
+        animation-timeline: --ecosystem;
+        animation-range: cover var(--slide-start, 0px) cover var(--slide-end, 80vh);
+      }
+      &__art { animation-name: ecosystem-cover; }
+    }
   }
 
   &__lead {
@@ -250,4 +291,12 @@
       transition: none;
     }
   }
+}
+
+@keyframes ecosystem-cover {
+  to { transform: translate3d(0, calc(-1 * var(--slide, 0px)), 0); }
+}
+
+@keyframes ecosystem-anchor {
+  to { translate: 0 var(--slide, 0px); }
 }

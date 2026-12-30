@@ -62,9 +62,11 @@
     font-weight: 500;
   }
 
-  &__menu-link:hover &__menu-text,
-  &__menu-link:focus-visible &__menu-text {
-    @include mixins.roll-text-active;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &__menu-link:hover &__menu-text,
+    &__menu-link:focus-visible &__menu-text {
+      @include mixins.roll-text-active;
+    }
   }
 
   &__menu-arrow {
