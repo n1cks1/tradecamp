@@ -161,19 +161,24 @@ $reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
     @include mixins.fluid-vw(font-size, 16);
     @include mixins.fluid-vw(line-height, 16);
     color: #000;
+
+    &:hover,
+    &:focus-visible {
+      background-color: variables.$color-orange-lightest-2;
+    }
+
+    &:focus-visible {
+      outline-color: variables.$color-dark;
+    }
   }
 
-  // hover отдельно, чтобы не конфликтовать с transition появления
+  // При наведении цвет меняется сразу, независимо от задержки появления.
   :root.reveal-ready & [data-reveal-child].footer__btn,
   &__btn {
     transition:
             opacity $reveal-duration $reveal-ease var(--reveal-delay, 0s),
             transform $reveal-duration $reveal-ease var(--reveal-delay, 0s),
             background-color 0.2s ease 0s;
-
-    &:hover {
-      background-color: variables.$color-white-5;
-    }
   }
 
   &__slogan {
